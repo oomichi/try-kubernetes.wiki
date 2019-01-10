@@ -1,3 +1,9 @@
+要約
+====
+- e2e テストは Flake しやすい（テスト結果が安定しない）し、テストが失敗したときのデバッグが大変（調査対象コードが大量にあるため）
+- Unit Tests、Integration Tests（2つ以上のUnitを組合わせたテスト） はこれらの欠点を解消する
+- Unit: 70%、Integration: 20%、e2e: 10% くらいの割合でピラミッド構成にするとバランスが良いのでお薦め
+
 https://testing.googleblog.com/2015/04/just-say-no-to-more-end-to-end-tests.html を意訳
 
 期待して見に行った映画がクソだったり、「最高の機能だ」と思って商用リリースした機能が後で爆弾化した、なんてことは多々ある事だ。
