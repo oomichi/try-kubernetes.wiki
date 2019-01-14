@@ -64,3 +64,8 @@ PASS
 coverage: 63.3% of statements
 ok      k8s.io/apiserver/pkg/endpoints/handlers/negotiation     0.005s
 ```
+各行の網羅度を html で出力も可能
+```
+$ go test -covermode=count -coverprofile=c.out
+$ go tool cover -html=c.out -o coverage.html
+```
