@@ -37,3 +37,23 @@ skipped k8s.io/kubernetes/vendor/k8s.io/code-generator/cmd/generator
 skipped k8s.io/kubernetes/vendor/k8s.io/client-go/1.4/rest
 ok      k8s.io/kubernetes/pkg/kubectl   5.173s  coverage: 37.1% of statements
 ```
+staging 配下に対して実行しようとするとエラーになる
+```
+$ make test KUBE_COVER=y WHAT=./staging/src/k8s.io/apiserver/pkg/endpoints/handlers/negotiation/
+...
+can't load package: package k8s.io/kubernetes/staging/src/k8s.io/apiserver/pkg/endpoints/handlers/negotiation: code in directory /home/ubuntu/go/src/k8s.io/kubernetes/_output/local/go/src/k8s.io/kubernetes/staging/src/k8s.io/apiserver/pkg/endpoints/handlers/negotiation expects import "k8s.io/apiserver/pkg/endpoints/handlers/negotiation"
+...
+```
+下記のように必要なライブラリをインストールした後、go test で実行できた。
+```
+$ cd ~/go/src/k8s.io/apiserver/pkg/endpoints/handlers/negotiation
+$ sudo apt-get install mercurial
+$ go get bitbucket.org/ww/goautoneg
+$ go get k8s.io/apimachinery
+$ go get k8s.io/klog
+$ go get github.com/google/gofuzz
+$ go test
+PASS
+ok      k8s.io/apiserver/pkg/endpoints/handlers/negotiation     0.006s
+$
+```
