@@ -57,3 +57,10 @@ PASS
 ok      k8s.io/apiserver/pkg/endpoints/handlers/negotiation     0.006s
 $
 ```
+網羅度測定も可能
+```
+$ go test -cover
+PASS
+coverage: 63.3% of statements
+ok      k8s.io/apiserver/pkg/endpoints/handlers/negotiation     0.005s
+```
