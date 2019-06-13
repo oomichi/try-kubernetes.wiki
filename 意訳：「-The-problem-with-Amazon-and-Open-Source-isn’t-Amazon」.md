@@ -52,7 +52,8 @@ Amazon はコミュニティでどのようなポジティブな違いを作れ�
 
 OSI 承認を取るには、ライセンスは Open Source Definition を守っている必要がある。
 彼らの新しいライセンスは守っていない。彼らは OSD から分岐しており、以下の4条項に違反している。
-6. No Discrimination Against Fields of Endeavor
-8. License Must Not Be Specific to a Product
-9. License Must Not Restrict Other Software
-10. License Must Be Technology-Neutral
+
+- 6. No Discrimination Against Fields of Endeavor
+- 8. License Must Not Be Specific to a Product
+- 9. License Must Not Restrict Other Software
+- 10. License Must Be Technology-Neutral
