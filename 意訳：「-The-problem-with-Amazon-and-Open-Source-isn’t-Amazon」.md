@@ -2,6 +2,7 @@ https://anonymoushash.vmbrasseur.com/2019/06/07/the-problem-with-amazon-and-open
 
 HPでOpenStackのUpstream開発をマネージメントしていた VM Brasseur氏のブログの意訳。
 Open Source Initiative の VP も経験している。
+FOSS: Free and Open Source Software
 
 ---
 最近ある友人が私に質問をした。「Amazon と Open Source の最近の状況はどうなの？」
