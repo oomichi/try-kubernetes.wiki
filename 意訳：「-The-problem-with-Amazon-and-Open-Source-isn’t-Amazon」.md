@@ -58,7 +58,7 @@ OSI 承認を取るには、ライセンスは Open Source Definition を守っ�
 9. License Must Not Restrict Other Software
 10. License Must Be Technology-Neutral
 
-特に #6 は彼らのライセンスにおける重大な違反だ。非商用利用を制限することは Free/Open Source Software の
+特に #6 は彼らのライセンスにおける重大な違反だ。非商用利用に制限することは Free/Open Source Software の
 精神に対する重大な違反である。古代、人々が Free Software からお金を稼ぐことを許容することに対して、Stallmann
 は情熱的だった。彼と FOSS リーダは Free/Open Source Software からお金を稼ぐことを妨げることは悪夢になるだろう
 と認識した。FOSS にとってこれは重大なことであり、FOSS を商用利用としてお金を稼ぐことを推奨するようになった。
