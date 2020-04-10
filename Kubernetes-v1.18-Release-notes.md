@@ -27,6 +27,7 @@ kubectl debug の追加
 --------------------
 ephemeral containers の開発において、kubectl exec の上にツールを開発する開発者をどのようにサポートすればよいのかが明らかになった。
 今回追加された kubectl debug コマンドでは、開発者はもっと簡単に Pod のデバッグが行えるようになった。このコマンドはデバッグしたいコンテナの隣に一時的なコンテナを追加し、そのポッドを使ってインタラクティブにトラブルシューティングを行うことも可能になっている。
+https://kubernetes.io/docs/tasks/debug-application-cluster/debug-running-pod/#ephemeral-container に詳しい使い方が書いてある。
 
 Windows CSI が Alpha サポートへ
 ------------------------------
