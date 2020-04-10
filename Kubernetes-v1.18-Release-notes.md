@@ -22,3 +22,12 @@ Ingress の拡張と Deprecated されていた annotation の IngressClass に�
 v1.18 において、Ingress においては2つの大きな追加が行われた。
 - pathType フィールドの追加: どのタイプのパスが一致すべきかを指定できる。さらにデフォルトの Implementation Specific タイプを指定でき Exact と Prefix が選べるようになっている。
 - IngressClass リソースの追加: Kubernetes クラスタに存在する Ingress のタイプを表すのに使われる。これは既に非推奨となっている kubernetes.io/ingress.class アノテーションを置換するものになる。
+
+kubectl debug の追加
+--------------------
+ephemeral containers の開発において、kubectl exec の上にツールを開発する開発者をどのようにサポートすればよいのかが明らかになった。
+今回追加された kubectl debug コマンドでは、開発者はもっと簡単に Pod のデバッグが行えるようになった。このコマンドはデバッグしたいコンテナの隣に一時的なコンテナを追加し、そのポッドを使ってインタラクティブにトラブルシューティングを行うことも可能になっている。
+
+Windows CSI が Alpha サポートへ
+------------------------------
+(タイトル通り)
