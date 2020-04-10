@@ -20,3 +20,5 @@ Server-side Apply は v1.16 で Beta になった。そして v1.18 では Beta 
 Ingress の拡張と Deprecated されていた annotation の IngressClass による置換
 --------------------------------------------------------------------------
 v1.18 において、Ingress においては2つの大きな追加が行われた。
+- pathType フィールドの追加: どのタイプのパスが一致すべきかを指定できる。さらにデフォルトの Implementation Specific タイプを指定でき Exact と Prefix が選べるようになっている。
+- IngressClass リソースの追加: Kubernetes クラスタに存在する Ingress のタイプを表すのに使われる。これは既に非推奨となっている kubernetes.io/ingress.class アノテーションを置換するものになる。
