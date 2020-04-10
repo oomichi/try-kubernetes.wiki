@@ -5,6 +5,7 @@ Release notes から色々試してみる。
 What's New (Major Themes)
 =========================
 - Kubernetes Topology Manager が Beta へ
+
 Topology Manager 機能は NUMA 環境における CPU やほかのデバイス（SR-IOV VFs など）のアライメントを行う。
 これにより、低遅延のための快適化を実現する。
 Topology Manager が存在する前は、CPU とデバイスの Manager はリソース配置をお互いに独立した形で行っていた。
