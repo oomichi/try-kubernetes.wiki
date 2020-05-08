@@ -16,3 +16,6 @@ MetalLB は非クラウド環境における Kubernetes クラスタ向けネッ
 
 ここでは、外部からのアクセス可能なノードを持つ Kubernetes クラスタ内における MetalLB の L2設定モードと NGINX Ingress controller の使い方について説明する。
 このモードでは、一つのノードがすべての ingress-nginx トラフィックを受け持つことになる。
+
+MetalLB は単純な Kubernetes マニフェスト、もしくは Helm chart どちらでもデプロイ可能だ。
+ingress-nginx Service の所有権を持つことを可能にするため、MetalLB は IP address のプールを必要とする。このプールは MetalLB コントローラと同じ Namespace に存在する ConfigMap で定義される。このプールの IP address は MetalLB に占有される必要があり、ほかの Kubernetes の node IP などには再利用できないものだ。
