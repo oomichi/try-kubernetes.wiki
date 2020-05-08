@@ -11,3 +11,8 @@ https://kubernetes.github.io/ingress-nginx/deploy/baremetal/ を翻訳、メモ
 
 ソフトウェア実装: MetalLB
 ------------------------
+MetalLB は非クラウド環境における Kubernetes クラスタ向けネットワーク LB 実装を提供する。
+いかなるクラスタにおいても効率的な LoadBalancer Servicesを提供するための。
+
+ここでは、外部からのアクセス可能なノードを持つ Kubernetes クラスタ内における MetalLB の L2設定モードと NGINX Ingress controller の使い方について説明する。
+このモードでは、一つのノードがすべての ingress-nginx トラフィックを受け持つことになる。
