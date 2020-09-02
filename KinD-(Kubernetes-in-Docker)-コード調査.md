@@ -1,13 +1,15 @@
 kind create cluster実行時の内部処理
 ==================================
+Kubernetes 同様、CLIアプリ向けライブラリである Cobra (https://github.com/spf13/cobra) をベースにして作られている。
+
 pkg/cmd/kind/root.go
 ```
  44 // NewCommand returns a new cobra.Command implementing the root command for kind
  45 func NewCommand(logger log.Logger, streams cmd.IOStreams) *cobra.Command {
  46         flags := &flagpole{}
- 47         cmd := &cobra.Command{
+ 47         cmd := &cobra.Command{      ★ここでベースコマンドである kind を作成
  48                 Args:  cobra.NoArgs,
- 49                 Use:   "kind",
+ 49                 Use:   "kind",      ★ベースコマンド kind を登録
  50                 Short: "kind is a tool for managing local Kubernetes clusters",
  51                 Long:  "kind creates and manages local Kubernetes clusters using Docker container 'nodes'"    ,
  52                 PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
@@ -21,8 +23,8 @@ pkg/cmd/kind/root.go
  81         // add all top level subcommands
  82         cmd.AddCommand(build.NewCommand(logger, streams))
  83         cmd.AddCommand(completion.NewCommand(logger, streams))
- 84         cmd.AddCommand(create.NewCommand(logger, streams))
- 85         cmd.AddCommand(delete.NewCommand(logger, streams))
+ 84         cmd.AddCommand(create.NewCommand(logger, streams))        ★ここでベースコマンド kind に対して create サブコマンドを追加「kind create」
+ 85         cmd.AddCommand(delete.NewCommand(logger, streams))        ★他のサブコマンドも同様に登録
  86         cmd.AddCommand(export.NewCommand(logger, streams))
  87         cmd.AddCommand(get.NewCommand(logger, streams))
  88         cmd.AddCommand(version.NewCommand(logger, streams))
@@ -36,11 +38,11 @@ pkg/cmd/kind/create/create.go
  29 func NewCommand(logger log.Logger, streams cmd.IOStreams) *cobra.Command {
  30         cmd := &cobra.Command{
  31                 Args:  cobra.NoArgs,
- 32                 Use:   "create",
+ 32                 Use:   "create",     ★サブコマンド create を登録
  33                 Short: "Creates one of [cluster]",
  34                 Long:  "Creates one of local Kubernetes cluster (cluster)",
  35         }
- 36         cmd.AddCommand(createcluster.NewCommand(logger, streams))
+ 36         cmd.AddCommand(createcluster.NewCommand(logger, streams))  ★更にサブサブコマンド cluster を登録　「kind create cluster」
  37         return cmd
  38 }
 ```
@@ -51,12 +53,12 @@ pkg/cmd/kind/create/cluster/createcluster.go
  47         flags := &flagpole{}
  48         cmd := &cobra.Command{
  49                 Args:  cobra.NoArgs,
- 50                 Use:   "cluster",
+ 50                 Use:   "cluster",       ★サブサブコマンド cluster 登録
  51                 Short: "Creates a local Kubernetes cluster",
  52                 Long:  "Creates a local Kubernetes cluster using Docker container 'nodes'",
  53                 RunE: func(cmd *cobra.Command, args []string) error {
  54                         cli.OverrideDefaultName(cmd.Flags())
- 55                         return runE(logger, streams, flags)
+ 55                         return runE(logger, streams, flags)    ★「kind create cluster」で呼び出される関数 runE を登録
  56                 },
  57         }
  [..]
@@ -73,7 +75,7 @@ pkg/cmd/kind/create/cluster/createcluster.go
  77         }
  78 
  79         // create the cluster
- 80         if err = provider.Create(
+ 80         if err = provider.Create(    ★cluster作成処理
  81                 flags.Name,
  82                 withConfig,
  83                 cluster.CreateWithNodeImage(flags.ImageName),
@@ -104,7 +106,7 @@ pkg/cluster/provider.go
 140                         return err
 141                 }
 142         }
-143         return internalcreate.Cluster(p.logger, p.provider, opts)
+143         return internalcreate.Cluster(p.logger, p.provider, opts)  
 144 }
 ```
 
