@@ -1,5 +1,95 @@
 kind create cluster実行時の内部処理
 ==================================
+pkg/cmd/kind/root.go
+```
+ 44 // NewCommand returns a new cobra.Command implementing the root command for kind
+ 45 func NewCommand(logger log.Logger, streams cmd.IOStreams) *cobra.Command {
+ 46         flags := &flagpole{}
+ 47         cmd := &cobra.Command{
+ 48                 Args:  cobra.NoArgs,
+ 49                 Use:   "kind",
+ 50                 Short: "kind is a tool for managing local Kubernetes clusters",
+ 51                 Long:  "kind creates and manages local Kubernetes clusters using Docker container 'nodes'"    ,
+ 52                 PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
+ 53                         return runE(logger, flags, cmd)
+ 54                 },
+ 55                 SilenceUsage:  true,
+ 56                 SilenceErrors: true,
+ 57                 Version:       version.Version(),
+ 58         }
+ [..]
+ 81         // add all top level subcommands
+ 82         cmd.AddCommand(build.NewCommand(logger, streams))
+ 83         cmd.AddCommand(completion.NewCommand(logger, streams))
+ 84         cmd.AddCommand(create.NewCommand(logger, streams))
+ 85         cmd.AddCommand(delete.NewCommand(logger, streams))
+ 86         cmd.AddCommand(export.NewCommand(logger, streams))
+ 87         cmd.AddCommand(get.NewCommand(logger, streams))
+ 88         cmd.AddCommand(version.NewCommand(logger, streams))
+ 89         cmd.AddCommand(load.NewCommand(logger, streams))
+ 90         return cmd
+ 91 }
+```
+pkg/cmd/kind/create/create.go
+```
+ 28 // NewCommand returns a new cobra.Command for cluster creation
+ 29 func NewCommand(logger log.Logger, streams cmd.IOStreams) *cobra.Command {
+ 30         cmd := &cobra.Command{
+ 31                 Args:  cobra.NoArgs,
+ 32                 Use:   "create",
+ 33                 Short: "Creates one of [cluster]",
+ 34                 Long:  "Creates one of local Kubernetes cluster (cluster)",
+ 35         }
+ 36         cmd.AddCommand(createcluster.NewCommand(logger, streams))
+ 37         return cmd
+ 38 }
+```
+pkg/cmd/kind/create/cluster/createcluster.go
+```
+ 45 // NewCommand returns a new cobra.Command for cluster creation
+ 46 func NewCommand(logger log.Logger, streams cmd.IOStreams) *cobra.Command {
+ 47         flags := &flagpole{}
+ 48         cmd := &cobra.Command{
+ 49                 Args:  cobra.NoArgs,
+ 50                 Use:   "cluster",
+ 51                 Short: "Creates a local Kubernetes cluster",
+ 52                 Long:  "Creates a local Kubernetes cluster using Docker container 'nodes'",
+ 53                 RunE: func(cmd *cobra.Command, args []string) error {
+ 54                         cli.OverrideDefaultName(cmd.Flags())
+ 55                         return runE(logger, streams, flags)
+ 56                 },
+ 57         }
+ [..]
+ 67 func runE(logger log.Logger, streams cmd.IOStreams, flags *flagpole) error {
+ 68         provider := cluster.NewProvider(
+ 69                 cluster.ProviderWithLogger(logger),
+ 70                 runtime.GetDefault(logger),
+ 71         )
+ 72 
+ 73         // handle config flag, we might need to read from stdin
+ 74         withConfig, err := configOption(flags.Config, streams.In)
+ 75         if err != nil {
+ 76                 return err
+ 77         }
+ 78 
+ 79         // create the cluster
+ 80         if err = provider.Create(
+ 81                 flags.Name,
+ 82                 withConfig,
+ 83                 cluster.CreateWithNodeImage(flags.ImageName),
+ 84                 cluster.CreateWithRetain(flags.Retain),
+ 85                 cluster.CreateWithWaitForReady(flags.Wait),
+ 86                 cluster.CreateWithKubeconfigPath(flags.Kubeconfig),
+ 87                 cluster.CreateWithDisplayUsage(true),
+ 88                 cluster.CreateWithDisplaySalutation(true),
+ 89         ); err != nil {
+ 90                 return errors.Wrap(err, "failed to create cluster")
+ 91         }
+ 92 
+ 93         return nil
+ 94 }
+```
+
 pkg/cluster/provider.go
 ```
 131 // Create provisions and starts a kubernetes-in-docker cluster
