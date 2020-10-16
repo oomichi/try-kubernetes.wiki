@@ -8,3 +8,4 @@ Kubernetes 周辺技術、動向に関する情報を整理する。
 - Kubernetes における外部との通信手段(ClusterIP, NodePort, LoadBalancer, Ingress): https://github.com/oomichi/try-kubernetes/wiki/Kubernetes-%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E5%A4%96%E9%83%A8%E3%81%A8%E3%81%AE%E9%80%9A%E4%BF%A1%E6%89%8B%E6%AE%B5(ClusterIP,-NodePort,-LoadBalancer,-Ingress)
 - CRD について: https://github.com/oomichi/try-kubernetes/issues/71
 - KinD (Kubernetes in Docker)調査: https://github.com/oomichi/try-kubernetes/wiki/KinD-(Kubernetes-in-Docker)-%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%BF%E6%9F%BB
+- cAdvisor: https://github.com/oomichi/try-kubernetes/wiki/cAdvisor
