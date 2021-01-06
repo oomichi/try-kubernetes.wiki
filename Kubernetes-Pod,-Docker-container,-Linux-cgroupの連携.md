@@ -48,6 +48,9 @@ $ sudo docker inspect 7e5464e849a2
             "FinishedAt": "0001-01-01T00:00:00Z"
         },
 ...
+        "HostConfig": {
+            "CgroupParent": "kubepods-besteffort-pod4640f0a9_7443_449c_af2f_8a7d1b928a8c.slice",
+...
 ```
 
 関連 namespaces の確認コマンドとして lsns がある。
@@ -77,3 +80,20 @@ lscgroup など cgroup 確認コマンドを利用するため、libcgroup-tools
 $ sudo yum install libcgroup-tools
 ...
 ```
+
+docker inspect の結果(kubepods-besteffort-pod4640f0a9_7443_449c_af2f_8a7d1b928a8c.slice) から
+/sys/fs/cgroup/pids/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod4640f0a9_7443_449c_af2f_8a7d1b928a8c.slice に
+当該 PID namespace がマウントされていることが分かる。
+そのディレクトリ配下に docker ID(7e5464e849a2335..) のサブディレクトリができている。
+```
+# cd /sys/fs/cgroup/pids/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod4640f0a9_7443_449c_af2f_8a7d1b928a8c.slice
+#
+# ls
+cgroup.clone_children  cgroup.procs                                                                   docker-7e5464e849a2335aed6f321b813c59422a809975b7c88d31b03236b0a6b441b4.scope  pids.current  tasks
+cgroup.event_control   docker-11fbb3af903839440ba6df00452f616b29370e656cc3697630274df6d4b0e6ba.scope  notify_on_release                                                              pids.max
+#
+# cd 7e5464e849a2335aed6f321b813c59422a809975b7c88d31b03236b0a6b441b4.scope
+# ls
+cgroup.clone_children  cgroup.event_control  cgroup.procs  notify_on_release  pids.current  pids.max  tasks
+```
+
