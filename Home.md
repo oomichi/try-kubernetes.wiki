@@ -3,8 +3,8 @@ Welcome to the try-kubernetes wiki!
 Kubernetes 周辺技術、動向に関する情報を整理する。
 - [ingress-nginx](https://github.com/oomichi/try-kubernetes/wiki/ingress-ngix)
 - [e2e (End-to-End) Test に関する考察](https://github.com/oomichi/try-kubernetes/wiki/%E6%84%8F%E8%A8%B3%EF%BC%9A%E3%80%8C-Just-Say-No-to-More-End-to-End-Tests-%E3%80%8D)
-- Open Source と事業に関する考察: https://github.com/oomichi/try-kubernetes/wiki/%E6%84%8F%E8%A8%B3%EF%BC%9A%E3%80%8C-The-problem-with-Amazon-and-Open-Source-isn%E2%80%99t-Amazon%E3%80%8D
-- Knative を例にした Foundation と Open Source の関係: https://github.com/oomichi/try-kubernetes/issues/102
+- [Open Source と事業に関する考察](https://github.com/oomichi/try-kubernetes/wiki/%E6%84%8F%E8%A8%B3%EF%BC%9A%E3%80%8C-The-problem-with-Amazon-and-Open-Source-isn%E2%80%99t-Amazon%E3%80%8D)
+- [Knative を例にした Foundation と Open Source の関係](https://github.com/oomichi/try-kubernetes/issues/102)
 - [Kubernetes における外部との通信手段(ClusterIP, NodePort, LoadBalancer, Ingress)](https://github.com/oomichi/try-kubernetes/wiki/Kubernetes-%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E5%A4%96%E9%83%A8%E3%81%A8%E3%81%AE%E9%80%9A%E4%BF%A1%E6%89%8B%E6%AE%B5(ClusterIP,-NodePort,-LoadBalancer,-Ingress))
 - CRD について: https://github.com/oomichi/try-kubernetes/issues/71
 - [KinD (Kubernetes in Docker)調査](https://github.com/oomichi/try-kubernetes/wiki/KinD-(Kubernetes-in-Docker)-%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%BF%E6%9F%BB)
