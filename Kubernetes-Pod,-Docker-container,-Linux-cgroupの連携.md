@@ -48,6 +48,7 @@ $ sudo docker inspect 7e5464e849a2
 
 関連 namespaces の確認コマンドとして lsns がある。
 - /proc/{pid}/ns で表示される内容と一致。
+
 ```
 $ sudo lsns
         NS TYPE  NPROCS   PID USER   COMMAND
@@ -65,4 +66,10 @@ lrwxrwxrwx. 1 root root 0 Jan  6 13:19 pid -> pid:[4026532602]
 lrwxrwxrwx. 1 root root 0 Jan  6 13:19 user -> user:[4026531837]
 lrwxrwxrwx. 1 root root 0 Jan  6 13:19 uts -> uts:[4026532601]
 $
+```
+
+lscgroup など cgroup 確認コマンドを利用するため、libcgroup-tools をインストール。
+```
+$ sudo yum install libcgroup-tools
+...
 ```
