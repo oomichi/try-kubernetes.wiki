@@ -97,3 +97,16 @@ cgroup.event_control   docker-11fbb3af903839440ba6df00452f616b29370e656cc3697630
 cgroup.clone_children  cgroup.event_control  cgroup.procs  notify_on_release  pids.current  pids.max  tasks
 ```
 
+で、その PID namespace の cgroup には自分(Linux PID: 9878) しかいないことが分かる。
+- pids.current: 自身の namespace 配下に存在する Linux PID 数（= プロセス/スレッド数）https://www.kernel.org/doc/Documentation/cgroup-v1/pids.txt
+```
+# cat tasks 
+9878
+# cat cgroup.procs 
+9878
+# cat pids.current 
+1
+#
+```
+
+
