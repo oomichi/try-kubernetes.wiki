@@ -45,3 +45,13 @@ $ sudo docker inspect 7e5464e849a2
         },
 ...
 ```
+
+関連 namespaces の確認コマンドとして lsns がある。
+```
+$ sudo lsns
+        NS TYPE  NPROCS   PID USER   COMMAND
+..
+4026532600 mnt        1  9878 root   sleep 3600
+4026532601 uts        1  9878 root   sleep 3600
+4026532602 pid        1  9878 root   sleep 3600
+```
