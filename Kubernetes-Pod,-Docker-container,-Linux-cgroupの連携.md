@@ -92,7 +92,7 @@ docker inspect の結果(kubepods-besteffort-pod4640f0a9_7443_449c_af2f_8a7d1b92
 cgroup.clone_children  cgroup.procs                                                                   docker-7e5464e849a2335aed6f321b813c59422a809975b7c88d31b03236b0a6b441b4.scope  pids.current  tasks
 cgroup.event_control   docker-11fbb3af903839440ba6df00452f616b29370e656cc3697630274df6d4b0e6ba.scope  notify_on_release                                                              pids.max
 #
-# cd 7e5464e849a2335aed6f321b813c59422a809975b7c88d31b03236b0a6b441b4.scope
+# cd docker-7e5464e849a2335aed6f321b813c59422a809975b7c88d31b03236b0a6b441b4.scope
 # ls
 cgroup.clone_children  cgroup.event_control  cgroup.procs  notify_on_release  pids.current  pids.max  tasks
 ```
@@ -109,4 +109,24 @@ cgroup.clone_children  cgroup.event_control  cgroup.procs  notify_on_release  pi
 #
 ```
 
+同様に Memory namespace の cgroup も同じ構成のディレクトリパスにマウントされている。
+- 同じ PID が登録されていることが分かる。
+```
+# pwd
+/sys/fs/cgroup/memory/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod4640f0a9_7443_449c_af2f_8a7d1b928a8c.slice/docker-7e5464e849a2335aed6f321b813c59422a809975b7c88d31b03236b0a6b441b4.scope
+#
+# ls
+cgroup.clone_children  memory.kmem.limit_in_bytes          memory.kmem.tcp.usage_in_bytes  memory.memsw.max_usage_in_bytes  memory.soft_limit_in_bytes  tasks
+cgroup.event_control   memory.kmem.max_usage_in_bytes      memory.kmem.usage_in_bytes      memory.memsw.usage_in_bytes      memory.stat
+cgroup.procs           memory.kmem.slabinfo                memory.limit_in_bytes           memory.move_charge_at_immigrate  memory.swappiness
+memory.failcnt         memory.kmem.tcp.failcnt             memory.max_usage_in_bytes       memory.numa_stat                 memory.usage_in_bytes
+memory.force_empty     memory.kmem.tcp.limit_in_bytes      memory.memsw.failcnt            memory.oom_control               memory.use_hierarchy
+memory.kmem.failcnt    memory.kmem.tcp.max_usage_in_bytes  memory.memsw.limit_in_bytes     memory.pressure_level            notify_on_release
+#
+# cat cgroup.procs 
+9878
+$ cat tasks 
+9878
+#
+```
 
