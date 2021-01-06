@@ -1,5 +1,9 @@
 Kubernetes PodがDocker container, Linux cgroup をベースにどのように実現されているのかをまとめる。
 
+環境
+- Kubernetes: v1.18.10 single-node with Kubespray
+- OS: CentOS 7
+
 シンプルな busybox Pod を起動する。
 - 10.0.2.15のworker node、docker ID: 7e5464e849a2335aed6f321b813c59422a809975b7c88d31b03236b0a6b441b4 で起動していることが分かる。
 
