@@ -6,6 +6,16 @@ Kubernetes PodがDocker container, Linux cgroup をベースにどのように�
 - OS: CentOS 7
 - Container Runtime: Docker-ce
 
+まとめ
+------
+- kubectl describe pod コマンドの項目「Container ID」から対応する Docker container を特定可能
+- docker inspect コマンドの項目「CgroupParent」から対応する Linux cgroup を特定可能
+- 各 cgroup サブシステムの設定は /sys/fs/cgroup/ 配下のディレクトリ memory, pid などで分割管理されている
+- memory cgroup の場合、/sys/fs/cgroup/memory/kubepods.slice/kubepods-besteffort.slice/{CgroupParent}/docker-{Docker ID}.scope/
+
+詳細
+----
+
 シンプルな busybox Pod を起動する。
 - 10.0.2.15のworker node、docker ID: 7e5464e849a2335aed6f321b813c59422a809975b7c88d31b03236b0a6b441b4 で起動していることが分かる。
 ```
