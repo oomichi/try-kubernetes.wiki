@@ -6,6 +6,10 @@ Kubernetes PodがDocker container, Linux cgroup をベースにどのように�
 - OS: CentOS 7
 - Container Runtime: Docker-ce
 
+注意点
+------
+- 本資料は docker-ce ランタイムをベースに書かれている。今後、Kubernetesにおいて docker-ce を含んだ dockershim のサポートが廃止される予定であり、crio など他のランタイムを使った場合の調査も必要となる（cgroup については Linux Kernel の機能を使っているため、同様の連携と思われるが念のため）
+
 まとめ
 ------
 - kubectl describe pod コマンドの項目「Container ID」から対応する Docker container を特定可能
