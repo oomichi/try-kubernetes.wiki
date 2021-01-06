@@ -47,6 +47,7 @@ $ sudo docker inspect 7e5464e849a2
 ```
 
 関連 namespaces の確認コマンドとして lsns がある。
+- /proc/<pid>/ns で表示される内容と一致。
 ```
 $ sudo lsns
         NS TYPE  NPROCS   PID USER   COMMAND
@@ -54,4 +55,14 @@ $ sudo lsns
 4026532600 mnt        1  9878 root   sleep 3600
 4026532601 uts        1  9878 root   sleep 3600
 4026532602 pid        1  9878 root   sleep 3600
+$
+$ sudo ls -l /proc/9878/ns
+total 0
+lrwxrwxrwx. 1 root root 0 Jan  6 13:19 ipc -> ipc:[4026532530]
+lrwxrwxrwx. 1 root root 0 Jan  6 13:19 mnt -> mnt:[4026532600]
+lrwxrwxrwx. 1 root root 0 Jan  6 13:19 net -> net:[4026532533]
+lrwxrwxrwx. 1 root root 0 Jan  6 13:19 pid -> pid:[4026532602]
+lrwxrwxrwx. 1 root root 0 Jan  6 13:19 user -> user:[4026531837]
+lrwxrwxrwx. 1 root root 0 Jan  6 13:19 uts -> uts:[4026532601]
+$
 ```
