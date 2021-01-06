@@ -47,7 +47,7 @@ $ sudo docker inspect 7e5464e849a2
 ```
 
 関連 namespaces の確認コマンドとして lsns がある。
-- /proc/<pid>/ns で表示される内容と一致。
+- /proc/{pid}/ns で表示される内容と一致。
 ```
 $ sudo lsns
         NS TYPE  NPROCS   PID USER   COMMAND
