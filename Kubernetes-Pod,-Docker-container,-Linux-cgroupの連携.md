@@ -17,8 +17,8 @@ Kubernetes PodがDocker container, Linux cgroup をベースにどのように�
 - 各 cgroup サブシステムの設定は /sys/fs/cgroup/ 配下のディレクトリ memory, pid などで分割管理されている
 - memory cgroup の場合、/sys/fs/cgroup/memory/kubepods.slice/kubepods-besteffort.slice/{CgroupParent}/docker-{Docker ID}.scope/
 
-詳細
-----
+詳細1: 実験ベース
+----------------
 
 シンプルな busybox Pod を起動する。
 - 10.0.2.15のworker node、docker ID: 7e5464e849a2335aed6f321b813c59422a809975b7c88d31b03236b0a6b441b4 で起動していることが分かる。
@@ -145,3 +145,34 @@ $ cat tasks
 #
 ```
 
+詳細2: 設定調査
+--------------
+
+Kubespray のコードレビューの過程で、dockerd プロセスの起動オプションで cgroup の制御方法を指定する方法があることが分かった。
+`--exec-opt native.cgroupdriver=systemd` で systemd を指定している。systemd 以外に cgroupfs が指定可能である。
+上記詳細1の実験の通り、結局は cgroupfs に必要な設定を施しているだけのはずなので、systemd は cgroupfs を容易に設定するための仕組みとして使っている？
+この仮説を確認する。
+
+Kubernetesとしての説明は以下にある。
+https://kubernetes.io/ja/docs/setup/production-environment/container-runtimes/#cgroup%E3%83%89%E3%83%A9%E3%82%A4%E3%83%90%E3%83%BC
+
+これはDockerから来ており、Dockerのオプションの説明は以下の通り。
+https://docs.docker.com/engine/reference/commandline/dockerd/
+
+```
+The native.cgroupdriver option specifies the management of the container’s cgroups.
+You can only specify cgroupfs or systemd.
+If you specify systemd and it is not available, the system errors out.
+If you omit the native.cgroupdriver option, cgroupfs is used on cgroup v1 hosts,
+systemd is used on cgroup v2 hosts with systemd available.
+```
+
+この説明によると cgroup v1 と cgroup v2 が存在し、
+cgroupfs は cgroup v1 を systemd は cgroup v2 をそれぞれ管理するツールのように見える。
+そうなると前述の詳細1では cgroup v1 を使って cgroup を管理しているように見える。
+上記が正しいのか、また cgroup v1 と cgroup v2 の違いを調査する。
+
+systemd vs. cgroupfs
+--------------------
+
+ここでは systemd と cgroupfs、またそれらが管理すると思われる cgroup v1 と cgroup v2 について調べる。
