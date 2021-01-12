@@ -64,3 +64,17 @@ Heo によって投稿された resource groups サポートを追加すると�
 
 cgroups v2 インターフェースの詳細
 -------------------------------
+
+cgroups v2 のマウントは以下のように行う。
+```
+mount -t cgroup2 none $MOUNT_POINT
+```
+注意点は -t で指定する type が変更になったことだ。cgroups v1 では -t cgroup を指定していたが、v2 では cgroup2 を指定することになる。
+cgroups v1 では mount point はファイルシステムのどこでも良かった。しかし対照的に cgroups v2 ではマウントオプションは存在しない。
+
+cgroups v2 をマウントすると、3つのコアインターフェースと共に cgroup のルートオブジェクトが生成される。例えば、/sys/fs/cgroup2 に
+cgroups v2 がマウントされると、そのディレクトリ配下には以下の3つのファイルが作成される。
+
+- cgroup.controllers
+- cgroup.procs
+- cgroup.subtree_control
