@@ -104,3 +104,18 @@ cgroup.events ファイルはサブ cgroup に関連付けられたプロセス�
 この通知の仕組みは特定の controller 固有のインターフェースファイルによって使われることもできる。例えば、cgroups v2 memory controller は
 memory.events というインターフェースファイルがあり、それは OOM などのメモリイベントをモニタリング可能にするものである。
 
+新たなサブ cgroup が作られるとき、そのサブ cgroup で有効になっている controller に対応した controller固有ファイルが作られる。
+例えば、PIDs controller が有効になっている場合、2つのインターフェースファイルが作られることになる。pids.max と pids.current だ。
+前者はその cgroup において fork 可能なプロセス数の上限であり、後者は現在のプロセス数を示している。
+
+TODO: Let's take a look at two diagrams illustrating what ... を翻訳
+
+サマリ
+-----
+
+cgroups v2 の実装はまだ終わっていない。前述の resource-group に関するパッチ以外にも、RDMA cgroup controller のパッチが現在パイプラインに入っている。
+このパッチは cgroup ごとの resource accounting と制限を cgroup と RDMAデバイスごとに可能にしてくれる。現在これらのパッチは RFC フェーズを過ぎており、
+そろそろ統合されると思われる。
+
+我々が見てきた通り、cgroups v2 の新たなインターフェースは kernel において stable なインターフェースと宣言されており、cgroups v1 に対していくつかの利点がある。
+ユーザ空間への通知などだ。一方で cgroups v2 の実装は未だ初期段階ではあるが、cgroups v1 よりも一貫性があり、最適化されたものになっている。
