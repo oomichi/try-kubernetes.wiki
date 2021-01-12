@@ -152,6 +152,7 @@ Kubespray のコードレビューの過程で、dockerd プロセスの起動�
 `--exec-opt native.cgroupdriver=systemd` で systemd を指定している。systemd 以外に cgroupfs が指定可能である。
 上記詳細1の実験の通り、結局は cgroupfs に必要な設定を施しているだけのはずなので、systemd は cgroupfs を容易に設定するための仕組みとして使っている？
 この仮説を確認する。
+- この仮説の結論: 正しくない。cgroupfs は cgroup v1 を、systemd は cgroup v2 をそれぞれ管理している。詳細は次の調査で行う。
 
 Kubernetesとしての説明は以下にある。
 https://kubernetes.io/ja/docs/setup/production-environment/container-runtimes/#cgroup%E3%83%89%E3%83%A9%E3%82%A4%E3%83%90%E3%83%BC
