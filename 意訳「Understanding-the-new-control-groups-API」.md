@@ -82,6 +82,11 @@ cgroups v2 がマウントされると、そのディレクトリ配下には以
 デフォルトではサブ cgroup のすべての controllers が無効だからだ。
 そのサブ cgroup における controllers の有効化、無効化は cgroups.subtree_control への書き込むによって制御する。
 ```
-# echo "+memory" > /sys/fs/cgroup2/cgroup.subtree_control
-# echo "-memory" > /sys/fs/cgroup2/cgroup.subtree_control
+echo "+memory" > /sys/fs/cgroup2/cgroup.subtree_control
+echo "-memory" > /sys/fs/cgroup2/cgroup.subtree_control
 ```
+
+これら3つの cgroup コアインターフェースファイルは新たなサブ cgroup が作られるたびにそこに作られる。
+3つのファイル意外に cgroup.events が作られる。このインターフェースファイルは non-root サブcgroup において一意なものだ。
+
+cgroup.events ファイルはサブ cgroup に関連付けられたプロセス数を反映しており、"populated: value" というアイテムによって構成されている。
