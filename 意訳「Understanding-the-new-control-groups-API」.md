@@ -1,6 +1,6 @@
 https://lwn.net/Articles/679786/ の意訳
 
-Rami Rosen氏が投稿した記事
+2016年3月23日、Rami Rosen氏が投稿した記事
 
 多くの年月が経った後、Linux Kernel の cgroup インフラストラクチャは API の変更を伴う書き直しが行われるようになった。
 どのような変更が行われたのかを知ることは開発者、特にコンテナライゼーションに関わる開発者にとっては重要だ。
@@ -38,3 +38,29 @@ cgroups v2 インターフェースは kernel v4.5 にて non-experimental と�
 つまり、system が起動した際、cgroups v1 と v2 両方が初期設定で有効になっているのだ。我々は両方を混在して利用できるが、同じタイプの controller を v1 と v2 両方
 の cgroups で制御することはできない。
 
+cgroups v1 インターフェースを無効化する kernel command-line option: cgroup_no_v1 が kernel v4.6 で統合されたことを言及することは価値があるだろう。
+
+cgroups v1 インターフェースを使うユーザ空間アプリケーションがあることも考慮し、cgroups v1 の Kernel サポートは少なくとも今後数年間は続くだろう。
+それはちょうど我々が過去に iptables と ipchains でやったことと似たようなことだ。現在では iptables と nftables だが。
+いくつかのユーザ空間アプリケーションは既に cgroups v2 への移行を始めている。例えば、systemd や CGManager だ。
+
+cgroups の両バージョンはユーザによってマウントされた synthetic filesystem によって制御される。
+直近の3年間の間、特別なマウントオプション __DEVEL__sane_behavior が cgroups v1 で有効になった。
+このオプションはある実験的な機能を有効化するためのものだった。いくつかの機能は cgroups v2 を基に作られたものだった。
+例えば、このオプションを使うことによって unified hierarchy mode を使うことを強要される。
+
+systemd はリソース管理というよりはサービス管理のために cgroups を使い始めた。各 systemd service は個別の cgroup に
+マッピングされた。しかしながら cgroups v2 への systemd の移行はまだ道半ばだ。__DEVEL__sane_behavior マウントオプションを使っているし。
+また CGManager においても cgroups v2 のサポートは部分的である。それすらも Upstartを使った時のみ有効になるものであり、
+systemd を使ったときは無効のままだ。
+
+2016年3月現在、cgroups v2 で有効な cgroup controllers は、I/O, memory そして PIDs だけだ。CPU controller については既に実装パッチが存在し、
+メーリングリストでの議論が行われている。
+
+Heo によって投稿された resource groups サポートを追加するという興味深いパッチも出てきた。cgroups v1 において、同じプロセスの異なるスレッドを
+別の cgroups へアサインすることができたが、しかし cgroups v2 ではそれができなくなるというものだ。結果として、プロセス内部のリソース管理は
+異なるスレッドでの CPU サイクル制御は失われることになった。1つのプロセスのすべてのスレッドは同一の cgroup に所属しなければならなくなる。
+提案された resource groups インフラでは、この失われた機能を setpriority() システムコールの拡張という形で実装されることになった。
+
+cgroups v2 インターフェースの詳細
+-------------------------------
