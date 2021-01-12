@@ -90,3 +90,17 @@ echo "-memory" > /sys/fs/cgroup2/cgroup.subtree_control
 3つのファイル意外に cgroup.events が作られる。このインターフェースファイルは non-root サブcgroup において一意なものだ。
 
 cgroup.events ファイルはサブ cgroup に関連付けられたプロセス数を反映しており、"populated: value" というアイテムによって構成されている。
+サブ cgroup にプロセスが何も関連付けられていない場合、この value は0になる。1以上のプロセスが関連付けられている場合、1 となる。
+
+既に言及した通り、サブ cgroup の作成は cgroups v1 でのやり方と似た方式を採用している。しかし v2 では、cgroups v2 マウントポイント配下において、
+1つの解消においてのみサブcgroup を作れることになる。新たなサブ cgroup が作成された時、cgroup.events の populated エントリの値は 0 であり、
+それが示している通り新たな cgroup が作られた段階では何もプロセスが関連付けられていないことを示している。
+
+ユーザ空間から poll(), inotify() または dnotify() を呼ぶことによって、このサブ cgroup におけるイベントをモニタリングできる。
+またそれらのファイルの変更が通知されるようにできる。例えば、特定のサブ cgroup に関連付けられたプロセス中で最後のプロセスが終了したタイミングだったり、
+最初のプロセスが特定のサブ cgroup に関連付けられたタイミングなどだ。この仕組みは cgroup v1 で行われたパラレルな仕組み release agent より
+大幅に効率的な性能を誇る。
+
+この通知の仕組みは特定の controller 固有のインターフェースファイルによって使われることもできる。例えば、cgroups v2 memory controller は
+memory.events というインターフェースファイルがあり、それは OOM などのメモリイベントをモニタリング可能にするものである。
+
