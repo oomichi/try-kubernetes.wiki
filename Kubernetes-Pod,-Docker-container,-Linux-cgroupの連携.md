@@ -177,3 +177,5 @@ systemd vs. cgroupfs
 --------------------
 
 ここでは systemd と cgroupfs、またそれらが管理すると思われる cgroup v1 と cgroup v2 について調べる。
+LWN に適切なページがあった。
+https://lwn.net/Articles/679786/
