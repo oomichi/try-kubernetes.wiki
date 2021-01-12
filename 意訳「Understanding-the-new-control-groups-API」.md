@@ -75,6 +75,13 @@ cgroups v1 では mount point はファイルシステムのどこでも良か�
 cgroups v2 をマウントすると、3つのコアインターフェースと共に cgroup のルートオブジェクトが生成される。例えば、/sys/fs/cgroup2 に
 cgroups v2 がマウントされると、そのディレクトリ配下には以下の3つのファイルが作成される。
 
-- cgroup.controllers
-- cgroup.procs
-- cgroup.subtree_control
+- cgroup.controllers: このファイルはその cgroup controllers がサポートされているのかを示している。
+- cgroup.procs: cgroup filesystem を初めてマウントした際、root cgroup の cgroup.cprocs はゾンビプロセスを除き、すべてのプロセスの PIDs を含んでいる。
+新たな cgroup が作られた際、その cgroup.procs は空である。新たな cgroup にプロセスを関連付けたい場合は cgroup.procs にその PID を書き込む必要がある。
+- cgroup.subtree_control: そのサブ cgroup で有効な controllers を保持している。マウント直後、このファイルは空である。
+デフォルトではサブ cgroup のすべての controllers が無効だからだ。
+そのサブ cgroup における controllers の有効化、無効化は cgroups.subtree_control への書き込むによって制御する。
+```
+# echo "+memory" > /sys/fs/cgroup2/cgroup.subtree_control
+# echo "-memory" > /sys/fs/cgroup2/cgroup.subtree_control
+```
