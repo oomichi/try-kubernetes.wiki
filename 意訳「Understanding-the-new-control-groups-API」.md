@@ -12,7 +12,7 @@ https://www.youtube.com/watch?v=zMJD8PJKoYQ
 ----
 cgroup サブシステムと関連したコントローラは複数のシステム資源 CPU, memory, I/O などを使用状況を含めて管理している。
 それらは Linux の namespace サブシステムとともに管理されており、これらのサブシステムは Linux container の基礎を築いていた。
-現在では Docker, LXC, OpenVZ, Kubernetes など Linux Containers を活用したプロジェクトでは、これら cgroup を活用していた。
+現在では Docker, LXC, OpenVZ, Kubernetes など Linux Containers を活用したプロジェクトでは、これら cgroup を活用している。
 
 Linux cgroup サブシステムの開発は 2006 年に Google の Rohit Seth と Paul Menage によって主導された。
 初期、このプロジェクトは Process Containers と呼ばれていたが、その後 Control Groups に名称変更された。
@@ -20,3 +20,7 @@ Linux cgroup サブシステムの開発は 2006 年に Google の Rohit Seth �
 
 現在では 12 cgroup コントローラが cgroup v1 に存在している。一つを除くすべてが数年間存在している。
 新たに追加されたコントローラが PIDs controller だ。これは Aditya Kali によって開発されたものであり、Kernel v4.3 で統合された。
+これは cgroup 内部に作成できる process 数を制限できる。これは fork-bomb 攻撃への解決策として利用可能だ。
+PID 空間は最大数、約400万の PIDs (PID_MAX_LIMIT) から構成される。今日の RAM 容量を持ってすれば、1つのコンテナ内部からの
+fork-bomb によって簡単に消費しきってしまうことが可能だ。PIDs controller は cgroup v1 と v2 の両方によってサポートされている。
+
