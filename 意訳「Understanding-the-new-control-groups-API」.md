@@ -99,7 +99,7 @@ echo "-memory" > /sys/fs/cgroup2/cgroup.subtree_control
 ```
 
 これら3つの cgroup コアインターフェースファイルは新たなサブ cgroup が作られるたびにそこに作られる。
-3つのファイル意外に cgroup.events が作られる。このインターフェースファイルは non-root サブcgroup において一意なものだ。
+3つのファイル以外に cgroup.events が作られる。このインターフェースファイルは non-root サブcgroup において一意なものだ。
 
 cgroup.events ファイルはサブ cgroup に関連付けられたプロセス数を反映しており、"populated: value" というアイテムによって構成されている。
 サブ cgroup にプロセスが何も関連付けられていない場合、この value は0になる。1以上のプロセスが関連付けられている場合、1 となる。
