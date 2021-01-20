@@ -86,3 +86,8 @@ OSI 承認を取るには、ライセンスは Open Source Definition を守っ�
 ことはこのような失敗した状況を変えられるものではない。
 
 終わり
+
+追記
+----
+- 2021/01/14 ElasticがElasticsearch本体のライセンスもApacheからSSPL/Elasticに変更を発表 https://www.elastic.co/blog/licensing-change
+- 2021/01/19 「SSPL は Open Source Licenseではない」と OSI が再度明言（2019年3月時点で発表済み） https://opensource.org/node/1099
