@@ -27,7 +27,7 @@ Elastic 社のアナウンス https://www.elastic.co/blog/licensing-change に�
 SSPL の作者である MongoDB は Open Source Definition をメンテナンスする団体 Open Source Initiative (OSI) に対して
 SSPL も Open Source ライセンスとして認めてもらうよう要求した。法律家、ライセンス、そして Open Source の専門家によって構成された
 パネルの議論によって、MongoDB は SSPL が Open Source ライセンスとして認めてもらうという要求を辞退することになった。
-この係争における結論は「SSPL は Open Source ライセンスではない」
+この係争における結論は「SSPL は Open Source ライセンスではない」。
 船の帆は張られた。もしも本件について問題を持っているのであれば、https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2019-May/020483.html を見てほしい。
 Elastic は SSPL を Open Source ライセンスと誤ったことを発表しているが、私は OSI が Elastic と議論し、本件に関して公式見解をすぐに出すことを期待している。
 （補足：2021/1/19 に OSI が「SSPL は Open Source ライセンスではない」というリリースを出している。https://opensource.org/node/1099 ）
@@ -38,3 +38,5 @@ Elastic は SSPL を Open Source ライセンスと誤ったことを発表し�
 
 しかしながら、あなたそしてあなたの会社は今、このビジネス判断に巻き込まれている。もしもApache v2 ライセンスの Elasticsearch もしくは Kibana を
 製品もしくはプロジェクトで利用している場合、現在リスクに晒されることを理解すべきだろう。
+Apache v2 ライセンスである Elasticsearch v7.10 から、SSPL となる v7.11 へのバージョンアップは可能となるだろう。そのバージョンアップは
+SSPL に合意することになり、あなたの製品・プロジェクトのすべてのスタックのコードをリリースするという要求に潜在的に合意したことになる。
