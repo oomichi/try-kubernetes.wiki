@@ -21,3 +21,8 @@ Kubespray では初期デプロイメントと同じ方法で Kubernetes クラ�
 - weave_version
 - flannel_version
 - kubedns_version
+
+Graceful Upgrade
+================
+（Unsafe Upgrade もあるが商用で使うことは考えられないので、ここでは Graceful Upgrade のみ説明する）
+
