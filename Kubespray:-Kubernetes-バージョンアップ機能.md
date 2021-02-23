@@ -23,6 +23,20 @@ Kubespray では初期デプロイメントと同じ方法で Kubernetes クラ�
 - kubedns_version
 
 Graceful Upgrade
-================
+----------------
 （Unsafe Upgrade もあるが商用で使うことは考えられないので、ここでは Graceful Upgrade のみ説明する）
+Kubespray はクラスタアップデート実施中にノードの cordon, drain と uncordoning を行うことをサポートしている。
+これが upgrade-cluster.yml が cluster.yml と分離されている理由だ。これが kube-master が少なくとも1つは
+デプロイされていることの条件となっている。
+Graceful Upgrade は以下のコマンドで実施する。
+```
+$ kubectl get nodes
+NAME          STATUS   ROLES    AGE   VERSION
+kubespray01   Ready    master   76m   v1.17.13
+kubespray02   Ready    master   75m   v1.17.13
+kubespray03   Ready    <none>   74m   v1.17.13
+$
 
+```
+
+```
