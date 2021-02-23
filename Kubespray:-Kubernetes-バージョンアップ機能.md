@@ -36,7 +36,5 @@ kubespray01   Ready    master   76m   v1.17.13
 kubespray02   Ready    master   75m   v1.17.13
 kubespray03   Ready    <none>   74m   v1.17.13
 $
-
-```
-
+$ ansible-playbook upgrade-cluster.yml -b -i inventory/sample/hosts.yml -e kube_version=v1.18.10
 ```
