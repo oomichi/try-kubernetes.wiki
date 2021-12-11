@@ -113,3 +113,8 @@ for blocksize in ${BS_PATTERNS}; do
     done
 done
 ```
+
+今後
+----
+幅広い環境で動作可能にするため特定ハードウェアへの依存はできるだけ無くしたいので、標準的な Standard_LRS でも必要な
+性能が出せるようにチューニングしたい（Ceph, Linux Kernel などパラメータはありそう）
