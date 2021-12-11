@@ -47,3 +47,56 @@ PV,4k,randread:   READ: bw=149MiB/s (156MB/s), 149MiB/s-149MiB/s (156MB/s-156MB/
 Root,4k,randwrite:  WRITE: bw=1883KiB/s (1928kB/s), 1883KiB/s-1883KiB/s (1928kB/s-1928kB/s), io=18.6MiB (19.5MB), run=10137-10137msec
 PV,4k,randwrite:  WRITE: bw=1280KiB/s (1311kB/s), 1280KiB/s-1280KiB/s (1311kB/s-1311kB/s), io=12.8MiB (13.4MB), run=10200-10200msec
 ```
+性能測定用スクリプト
+-----------------
+```
+$ cat fio.yaml 
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: test-fio-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-fio-pod
+spec:
+  volumes:
+    - name: task-pv-storage
+      persistentVolumeClaim:
+        claimName: test-fio-pvc
+  containers:
+    - name: task-pv-container
+      image: ubuntu
+      command: ["/bin/sleep", "3650d"]
+      volumeMounts:
+        - mountPath: "/mnt/pv-test"
+          name: task-pv-storage
+$ cat test-fio.sh 
+#!/bin/bash
+
+KUBEEXEC="kubectl exec test-fio-pod --"
+BS_PATTERNS="512 1k 4k"
+RW_PATTERNS="read write randread randwrite"
+
+set -e
+kubectl apply -f ./fio.yaml
+${KUBEEXEC} apt update
+${KUBEEXEC} apt install -y fio
+
+for blocksize in ${BS_PATTERNS}; do
+    for rwoption in ${RW_PATTERNS}; do
+        echo -n "Root,${blocksize},${rwoption}:"
+        ${KUBEEXEC} fio -filename=/test500m -direct=1 -rw=${rwoption} -bs=${blocksize} -size=500m -numjobs=64 -runtime=10 -group_reporting -name=file1 | egrep "WRITE|READ"
+        echo -n "PV,${blocksize},${rwoption}:"
+        ${KUBEEXEC} fio -filename=/mnt/pv-test/test500m -direct=1 -rw=${rwoption} -bs=${blocksize} -size=500m -numjobs=64 -runtime=10 -group_reporting -name=file1 | egrep "WRITE|READ"
+    done
+done
+```
