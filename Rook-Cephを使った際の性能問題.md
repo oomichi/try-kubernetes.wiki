@@ -20,3 +20,30 @@ Ceph Storage device に指定していた Standard_LRS を StandardSSD_LRS に�
 
 詳細
 ----
+Root filesystem と、StandardSSD_LRS を Ceph Storage device として使用した際の Ceph PV の比較データ（fioコマンドで計測）
+```
+Root,512,read:   READ: bw=8162KiB/s (8357kB/s), 8162KiB/s-8162KiB/s (8357kB/s-8357kB/s), io=79.7MiB (83.6MB), run=10005-10005msec
+PV,512,read:   READ: bw=13.5MiB/s (14.1MB/s), 13.5MiB/s-13.5MiB/s (14.1MB/s-14.1MB/s), io=135MiB (141MB), run=10005-10005msec
+Root,512,write:  WRITE: bw=301KiB/s (308kB/s), 301KiB/s-301KiB/s (308kB/s-308kB/s), io=3043KiB (3116kB), run=10107-10107msec
+PV,512,write:  WRITE: bw=41.2KiB/s (42.2kB/s), 41.2KiB/s-41.2KiB/s (42.2kB/s-42.2kB/s), io=444KiB (454kB), run=10764-10764msec
+Root,512,randread:   READ: bw=8184KiB/s (8381kB/s), 8184KiB/s-8184KiB/s (8381kB/s-8381kB/s), io=80.0MiB (83.9MB), run=10010-10010msec
+PV,512,randread:   READ: bw=20.4MiB/s (21.4MB/s), 20.4MiB/s-20.4MiB/s (21.4MB/s-21.4MB/s), io=204MiB (214MB), run=10004-10004msec
+Root,512,randwrite:  WRITE: bw=238KiB/s (243kB/s), 238KiB/s-238KiB/s (243kB/s-243kB/s), io=2459KiB (2518kB), run=10344-10344msec
+PV,512,randwrite:  WRITE: bw=31.9KiB/s (32.7kB/s), 31.9KiB/s-31.9KiB/s (32.7kB/s-32.7kB/s), io=351KiB (359kB), run=10986-10986msec
+Root,1k,read:   READ: bw=15.0MiB/s (16.7MB/s), 15.0MiB/s-15.0MiB/s (16.7MB/s-16.7MB/s), io=160MiB (168MB), run=10030-10030msec
+PV,1k,read:   READ: bw=24.3MiB/s (25.4MB/s), 24.3MiB/s-24.3MiB/s (25.4MB/s-25.4MB/s), io=243MiB (254MB), run=10004-10004msec
+Root,1k,write:  WRITE: bw=601KiB/s (615kB/s), 601KiB/s-601KiB/s (615kB/s-615kB/s), io=6074KiB (6220kB), run=10113-10113msec
+PV,1k,write:  WRITE: bw=77.8KiB/s (79.6kB/s), 77.8KiB/s-77.8KiB/s (79.6kB/s-79.6kB/s), io=842KiB (862kB), run=10825-10825msec
+Root,1k,randread:   READ: bw=16.0MiB/s (16.8MB/s), 16.0MiB/s-16.0MiB/s (16.8MB/s-16.8MB/s), io=161MiB (168MB), run=10006-10006msec
+PV,1k,randread:   READ: bw=44.3MiB/s (46.4MB/s), 44.3MiB/s-44.3MiB/s (46.4MB/s-46.4MB/s), io=443MiB (465MB), run=10012-10012msec
+Root,1k,randwrite:  WRITE: bw=514KiB/s (526kB/s), 514KiB/s-514KiB/s (526kB/s-526kB/s), io=5196KiB (5321kB), run=10118-10118msec
+PV,1k,randwrite:  WRITE: bw=57.1KiB/s (58.4kB/s), 57.1KiB/s-57.1KiB/s (58.4kB/s-58.4kB/s), io=635KiB (650kB), run=11125-11125msec
+Root,4k,read:   READ: bw=63.0MiB/s (67.1MB/s), 63.0MiB/s-63.0MiB/s (67.1MB/s-67.1MB/s), io=640MiB (672MB), run=10008-10008msec
+PV,4k,read:   READ: bw=93.3MiB/s (97.8MB/s), 93.3MiB/s-93.3MiB/s (97.8MB/s-97.8MB/s), io=934MiB (979MB), run=10007-10007msec
+Root,4k,write:  WRITE: bw=2411KiB/s (2469kB/s), 2411KiB/s-2411KiB/s (2469kB/s-2469kB/s), io=23.8MiB (24.0MB), run=10116-10116msec
+PV,4k,write:  WRITE: bw=7764KiB/s (7950kB/s), 7764KiB/s-7764KiB/s (7950kB/s-7950kB/s), io=76.1MiB (79.8MB), run=10039-10039msec
+Root,4k,randread:   READ: bw=63.9MiB/s (67.0MB/s), 63.9MiB/s-63.9MiB/s (67.0MB/s-67.0MB/s), io=641MiB (672MB), run=10024-10024msec
+PV,4k,randread:   READ: bw=149MiB/s (156MB/s), 149MiB/s-149MiB/s (156MB/s-156MB/s), io=1493MiB (1566MB), run=10007-10007msec
+Root,4k,randwrite:  WRITE: bw=1883KiB/s (1928kB/s), 1883KiB/s-1883KiB/s (1928kB/s-1928kB/s), io=18.6MiB (19.5MB), run=10137-10137msec
+PV,4k,randwrite:  WRITE: bw=1280KiB/s (1311kB/s), 1280KiB/s-1280KiB/s (1311kB/s-1311kB/s), io=12.8MiB (13.4MB), run=10200-10200msec
+```
