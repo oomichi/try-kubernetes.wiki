@@ -7,6 +7,7 @@ NFS serverを利用していた際はKeycloak 含めて正常にデプロイ・�
 環境
 ----
 - Azure Virtual Machine(Standard_D8s_v3(8CPU cores, 32GB memory), Ubuntu20.04) * 3
+- Linux Kernel: 5.11.0-1022-azure
 - Ceph Storage device: Standard_LRS
 - Kubernetes: v1.20.7
 - Kubernetes deployment tool: Kubespray v2.16.0
