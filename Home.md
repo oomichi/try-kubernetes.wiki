@@ -1,7 +1,7 @@
 Welcome to the try-kubernetes wiki!
 
 Kubernetes 周辺技術、動向に関する情報を整理する。
-- [new](https://github.com/oomichi/try-kubernetes/wiki/Rook-Ceph%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%9A%9B%E3%81%AE%E6%80%A7%E8%83%BD%E5%95%8F%E9%A1%8C)
+- [Rook Cephを使った際の性能問題](https://github.com/oomichi/try-kubernetes/wiki/Rook-Ceph%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%9A%9B%E3%81%AE%E6%80%A7%E8%83%BD%E5%95%8F%E9%A1%8C)
 - [ingress-nginx](https://github.com/oomichi/try-kubernetes/wiki/ingress-ngix)
 - [e2e (End-to-End) Test に関する考察](https://github.com/oomichi/try-kubernetes/wiki/%E6%84%8F%E8%A8%B3%EF%BC%9A%E3%80%8C-Just-Say-No-to-More-End-to-End-Tests-%E3%80%8D)
 - [Open Source と事業に関する考察 - 意訳「 The problem with Amazon and Open Source isn’t Amazon」](https://github.com/oomichi/try-kubernetes/wiki/%E6%84%8F%E8%A8%B3%EF%BC%9A%E3%80%8C-The-problem-with-Amazon-and-Open-Source-isn%E2%80%99t-Amazon%E3%80%8D)
