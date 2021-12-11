@@ -2,7 +2,7 @@
 -----------
 Kubernetes Cluster環境上に MySQL8 をデプロイし、そのMySQL8 をバックエンドとした Keycloak をデプロイしていた。
 MySQLはデータ用にPersistent Volumeを利用しており、そのバックエンドはNFS serverを利用していた。
-NFS serverを利用していた際はKeycloak 含めて正常に動作していたが、RookでデプロイしたCephに切り換えたところ、Keycloak のデプロイが失敗するようになった。
+NFS serverを利用していた際はKeycloak 含めて正常にデプロイ・動作していたが、RookでデプロイしたCephに切り換えたところ、Keycloak のデプロイが失敗するようになった。
 
 環境
 ----
