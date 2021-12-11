@@ -47,6 +47,10 @@ PV,4k,randread:   READ: bw=149MiB/s (156MB/s), 149MiB/s-149MiB/s (156MB/s-156MB/
 Root,4k,randwrite:  WRITE: bw=1883KiB/s (1928kB/s), 1883KiB/s-1883KiB/s (1928kB/s-1928kB/s), io=18.6MiB (19.5MB), run=10137-10137msec
 PV,4k,randwrite:  WRITE: bw=1280KiB/s (1311kB/s), 1280KiB/s-1280KiB/s (1311kB/s-1311kB/s), io=12.8MiB (13.4MB), run=10200-10200msec
 ```
+これでは分かりにくいので、グラフ化したのが以下の通り。
+Sequential Read, Randome Read 共に Ceph を使った PV のほうが Local より速いことが分かる。
+
+
 性能測定用スクリプト
 -----------------
 ```
