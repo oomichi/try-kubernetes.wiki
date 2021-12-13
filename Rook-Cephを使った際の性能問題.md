@@ -35,7 +35,7 @@ Sequential Read, Random Read 共に Ceph を使った PV のほうが Local よ�
 ![random-write-2](https://user-images.githubusercontent.com/1287154/145746239-dff823a5-0429-4295-9e59-58152f554b60.jpg)
 
 4k ブロックのスケールが大きすぎて 1k 以下が読みづらいので、512, 1k のみでグラフを再表示すると以下のようになる。
-特にブロックサイズ 512 の時の Ramdom Write が NFS PV の51 に対して Ceph Standard_LRS で26 と約半分、StandardSSD_LRS で32 とかなり性能が悪くなる。
+特にブロックサイズ 512 の時の Ramdom Write が NFS PV の51kB/s に対して Ceph Standard_LRS で26kB/s と約半分、StandardSSD_LRS で32kB/s とかなり性能が悪くなる。
 これが Keycloak の初期化処理時の DB 処理時間に大きな影響を与えているものと思われる。
 
 ![sequential-write-3](https://user-images.githubusercontent.com/1287154/145746238-adbe2f3d-e361-4904-863b-64cdc4ee4225.jpg)
