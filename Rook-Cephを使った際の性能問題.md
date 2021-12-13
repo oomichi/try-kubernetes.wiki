@@ -22,7 +22,7 @@ Ceph Storage device に指定していた Standard_LRS を StandardSSD_LRS に�
 
 詳細
 ----
-Root filesystem と、StandardSSD_LRS を Ceph Storage device として使用した際の Ceph PV の比較（fioコマンドで計測）
+Root filesystem と、StandardSSD_LRS/StandardSSD_LRS を Ceph Storage device として使用した際の Ceph PV の比較（fioコマンドで計測）
 グラフ化したのが以下の通り。
 Sequential Read, Randome Read 共に Ceph を使った PV のほうが Local より速いことが分かる。
 
