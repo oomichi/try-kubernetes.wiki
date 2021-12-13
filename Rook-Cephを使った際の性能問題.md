@@ -29,7 +29,7 @@ Sequential Read, Random Read 共に Ceph を使った PV のほうが Local よ�
 ![sequential-read-2](https://user-images.githubusercontent.com/1287154/145746234-c3e25b8e-849c-4384-9d37-f3fa736527ce.jpg)
 ![random-read-2](https://user-images.githubusercontent.com/1287154/145746236-96ebb12d-c603-49f8-9869-21c2b46f6885.jpg)
 
-一方、Writeになるとブロックサイズ 4k の Sequential Write 以外で Ceph が大幅に遅くなる。
+一方、Writeになるとブロックサイズ 4k の Write 以外で Ceph が大幅に遅くなる。
 
 ![sequential-write-2](https://user-images.githubusercontent.com/1287154/145746237-25009afa-2c2f-4523-869a-c4fb83080f73.jpg)
 ![random-write-2](https://user-images.githubusercontent.com/1287154/145746239-dff823a5-0429-4295-9e59-58152f554b60.jpg)
