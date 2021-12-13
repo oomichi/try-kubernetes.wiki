@@ -26,8 +26,17 @@ Root filesystem と、StandardSSD_LRS を Ceph Storage device として使用し
 グラフ化したのが以下の通り。
 Sequential Read, Randome Read 共に Ceph を使った PV のほうが Local より速いことが分かる。
 
+![sequential-read-2](https://user-images.githubusercontent.com/1287154/145746234-c3e25b8e-849c-4384-9d37-f3fa736527ce.jpg)
+![random-read-2](https://user-images.githubusercontent.com/1287154/145746236-96ebb12d-c603-49f8-9869-21c2b46f6885.jpg)
+
 一方、Writeになるとブロックサイズ 4k の Sequential Write 以外で Ceph が大幅に遅くなる。
 特に Keycloak の DB 初期化で使われるであろう 1k 以下の Random Write では 8分の1くらいまで遅くなっている。
+
+![sequential-write-2](https://user-images.githubusercontent.com/1287154/145746237-25009afa-2c2f-4523-869a-c4fb83080f73.jpg)
+![sequential-write-3](https://user-images.githubusercontent.com/1287154/145746238-adbe2f3d-e361-4904-863b-64cdc4ee4225.jpg)
+![random-write-2](https://user-images.githubusercontent.com/1287154/145746239-dff823a5-0429-4295-9e59-58152f554b60.jpg)
+![random-write-3](https://user-images.githubusercontent.com/1287154/145746241-b743295a-b1a2-4054-9996-7af00dd154b1.jpg)
+
 
 性能測定用スクリプト
 -----------------
