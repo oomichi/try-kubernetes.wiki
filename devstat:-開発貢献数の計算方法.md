@@ -7,7 +7,19 @@ github 上のアクティビティをアーカイブし、Grafana で可視化�
 
 アーカイブ部分は [gharchive](https://www.gharchive.org/) というツールを使っている。
 gharchive は Shopify の開発者 Ilya Grigorik 氏がメンテナンスしている Open Source Software である。
+gharchive = github archive?
 
+gharchive
+---------
+github は20種類以上のイベントを提供している。
+たとえば新たな commit, fork, 新たなチケットの作成、コメント投稿などのイベントだ。
+gharchive はこれらのイベントを毎時集計、アーカイブする。
+gharchive は REST API を通してクライアントにそれらの集計情報を提供する。
+
+例: Activity for 1/1/2015 @ 3PM UTC
+```
+$ wget https://data.gharchive.org/2015-01-01-15.json.gz
+```
 
 参考
 ----
