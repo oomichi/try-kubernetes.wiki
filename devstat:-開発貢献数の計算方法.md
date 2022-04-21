@@ -53,10 +53,21 @@ Grafana 設定ファイル: ./grafana/dashboards/kubernetes/developer-activity-c
 [reviews項目を追加するコミット](https://github.com/cncf/devstats/commit/28ee562a79bfbdcb3ae72927c4490bb26f03913e) が4月8日に追加されたことが原因。
 このコミットでは「github 上のレビューに関する情報を保持するテーブル」gha_reviews が追加された。
 - これは Issue と Pull Request 上でのコメントを含んでいる。
-- もしも review type が commented で review body が空の場合、レビューのコメントがテーブル gha_comments に格納される。
-- それ以外の review type（approved, rejected, dismissed など）の場合もテーブル gha_comments に格納される。
+- もしも review type が commented で review body が空の場合、レビューのコメントがテーブル gha_reviews に格納される。
+- それ以外の review type（approved, rejected, dismissed など）の場合もテーブル gha_reviews に格納される。
 - これは変数テーブルであり、詳細は  [variable table](https://github.com/cncf/devstats/blob/master/docs/tables/variable_table.md) を確認してほしい。
 
+この変更のきっかけとなったのが [Not counting PR reviews?](https://github.com/cncf/devstats/issues/341) という Issue。
+- SQL ファイルは PR reviews のコメントはカウントしているように見える。
+- しかし PR reviews (PullRequestReviewEvent) をトラッキングしているように見えない。
+
+この Issue の中で devstat のメンテナーが詳細を調査。
+- contributions は 'IssuesEvent', 'PullRequestEvent', 'PushEvent', 'CommitCommentEvent', 'IssueCommentEvent', 'PullRequestReviewCommentEvent' のイベントから統計情報を収集している。
+- 指摘の通り PullRequestReviewEvent が contributions に入っていない。
+- 更に PullRequestReviewEvent に含まれる2種類の日付項目 first と last の内、first が古い日付になっていることが判明。
+- PullRequestReviewEvent のイベントをそのまま使わずに日付を修正したものを新たなテーブル gha-reviews に格納する。
+
+これにより、PullRequestReviewEvent がカウントされるようになり、Contributions の数が大幅に増えた。
 
 参考
 ----
