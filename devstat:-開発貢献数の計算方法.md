@@ -33,11 +33,19 @@ devstat はどのような種類のイベントを github から集計してい�
 - Approve: when someone adds /approve comment
 - Review: when someone adds /approve, /lgtm, the approved or lgtm label, or adds a PR review comment
 
-ソースコード上、上記をどのように定義しているか
-------------------------------------------
+devstat ソースコード上、上記をどのように定義しているか
+--------------------------------------------------
 例: Contribution: a review, comment, commit, issue or PR
 
 Grafana 上の表示項目: `Developer Activity Counts by Repository Group`
+Grafana 設定ファイル: ./grafana/dashboards/kubernetes/developer-activity-counts-by-repository-group.json
+```
+          {
+            "selected": true,
+            "text": "Contributions",
+            "value": "contributions"
+          },
+```
 
 参考
 ----
