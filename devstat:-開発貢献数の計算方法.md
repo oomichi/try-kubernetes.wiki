@@ -48,6 +48,16 @@ Grafana 設定ファイル: ./grafana/dashboards/kubernetes/developer-activity-c
           },
 ```
 
+2022年4月10日頃に開発貢献数（Contributions）が大幅に増えた原因
+----------------------------------------------------------
+[reviews項目を追加するコミット](https://github.com/cncf/devstats/commit/28ee562a79bfbdcb3ae72927c4490bb26f03913e) が4月8日に追加されたことが原因。
+このコミットでは「github 上のレビューに関する情報を保持するテーブル」gha_reviews が追加された。
+- これは Issue と Pull Request 上でのコメントを含んでいる。
+- もしも review type が commented で review body が空の場合、レビューのコメントがテーブル gha_comments に格納される。
+- それ以外の review type（approved, rejected, dismissed など）の場合もテーブル gha_comments に格納される。
+- これは変数テーブルであり、詳細は  [variable table](https://github.com/cncf/devstats/blob/master/docs/tables/variable_table.md) を確認してほしい。
+
+
 参考
 ----
 - ソースコード: https://github.com/cncf/devstats/
