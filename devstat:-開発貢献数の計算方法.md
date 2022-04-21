@@ -21,6 +21,20 @@ gharchive は REST API を通してクライアントにそれらの集計情報
 $ wget https://data.gharchive.org/2015-01-01-15.json.gz
 ```
 
+devstat はどのような種類のイベントを github から集計しているか
+----------------------------------------------------------
+[ドキュメント](https://github.com/cncf/devstats/blob/master/README_K8s.md#important-terms-for-understanding-the-graphs) より
+
+- Contributor: anyone who made a review, comment, commit, created issue or PR, reviewed PR, or commented on an issue or PR
+- Contribution: a review, comment, commit, issue or PR
+- Pusher: anyone who pushed a commit into the repository
+- Committer: anyone who made/authored a commit/PR pushed by the committer, this can be the same person or not
+- Reviewer: someone who has added a pull request review comment(s), /lgtm, the lgtm approve label, /approve, or the approve label
+- Approve: when someone adds /approve comment
+- Review: when someone adds /approve, /lgtm, the approved or lgtm label, or adds a PR review comment
+
+
+
 参考
 ----
 - ソースコード: https://github.com/cncf/devstats/
