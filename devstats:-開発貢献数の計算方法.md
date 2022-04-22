@@ -6,8 +6,7 @@ Kubernetesを中心とした開発貢献の統計情報を提供するサイト 
 github 上のアクティビティをアーカイブし、Grafana で可視化するツール
 
 アーカイブ部分は [gharchive](https://www.gharchive.org/) というツールを使っている。
-gharchive は Shopify の開発者 Ilya Grigorik 氏がメンテナンスしている Open Source Software である。
-gharchive = github archive?
+gharchive(=GitHub archive) は Shopify の開発者 Ilya Grigorik 氏がメンテナンスしている Open Source Software である。
 
 gharchive
 ---------
