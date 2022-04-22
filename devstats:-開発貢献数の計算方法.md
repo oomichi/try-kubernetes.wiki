@@ -8,7 +8,7 @@ github 上のアクティビティをアーカイブし、Grafana で可視化�
 アーカイブ部分は [gharchive](https://www.gharchive.org/) というツールを使っている。
 gharchive(=GitHub archive) は Shopify の開発者 Ilya Grigorik 氏がメンテナンスしている Open Source Software である。
 
-![devstats](https://user-images.githubusercontent.com/1287154/164572062-1df4b2db-ac18-4515-9ae0-85a28f835852.jpg)
+![devstats2](https://user-images.githubusercontent.com/1287154/164572553-29b8a02a-a18b-44d0-8150-f3d618b9c246.jpg)
 
 gharchive
 ---------
