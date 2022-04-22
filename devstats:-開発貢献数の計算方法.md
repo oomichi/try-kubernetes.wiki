@@ -1,4 +1,4 @@
-Kubernetesを中心とした開発貢献の統計情報を提供するサイト devstat での計算方法を調べ、ここに整理する。
+Kubernetesを中心とした開発貢献の統計情報を提供するサイト devstats での計算方法を調べ、ここに整理する。
 特に2022年4月10日頃に開発貢献数（Contributions）が大幅に増えた原因を中心に調べる。
 
 概要
@@ -21,7 +21,7 @@ gharchive は REST API を通してクライアントにそれらの集計情報
 $ wget https://data.gharchive.org/2015-01-01-15.json.gz
 ```
 
-devstat はどのような種類のイベントを github から集計しているか
+devstats はどのような種類のイベントを github から集計しているか
 ----------------------------------------------------------
 [ドキュメント](https://github.com/cncf/devstats/blob/master/README_K8s.md#important-terms-for-understanding-the-graphs) より
 
@@ -33,7 +33,7 @@ devstat はどのような種類のイベントを github から集計してい�
 - Approve: when someone adds /approve comment
 - Review: when someone adds /approve, /lgtm, the approved or lgtm label, or adds a PR review comment
 
-devstat ソースコード上、上記をどのように定義しているか
+devstats ソースコード上、上記をどのように定義しているか
 --------------------------------------------------
 例: Contribution: a review, comment, commit, issue or PR
 
@@ -61,7 +61,7 @@ Grafana 設定ファイル: ./grafana/dashboards/kubernetes/developer-activity-c
 - SQL ファイルは PR reviews のコメントはカウントしているように見える。
 - しかし PR reviews (PullRequestReviewEvent) をトラッキングしているように見えない。
 
-この Issue の中で devstat のメンテナーが詳細を調査。
+この Issue の中で devstats のメンテナーが詳細を調査。
 - contributions は 'IssuesEvent', 'PullRequestEvent', 'PushEvent', 'CommitCommentEvent', 'IssueCommentEvent', 'PullRequestReviewCommentEvent' のイベントから統計情報を収集している。
 - 指摘の通り PullRequestReviewEvent が contributions に入っていない。
 - 更に PullRequestReviewEvent に含まれる2種類の日付項目 first と last の内、first が古い日付になっていることが判明。
