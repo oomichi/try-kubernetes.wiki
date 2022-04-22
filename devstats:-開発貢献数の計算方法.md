@@ -3,17 +3,21 @@ Kubernetesを中心とした開発貢献の統計情報を提供するサイト 
 
 概要
 ----
-github 上のアクティビティをアーカイブし、Grafana で可視化するツール
+devstats は github 上のアクティビティ（=イベント）をアーカイブし、Grafana で可視化するツール。
 
 アーカイブ部分は [gharchive](https://www.gharchive.org/) というツールを使っている。
 gharchive(=GitHub archive) は Shopify の開発者 Ilya Grigorik 氏がメンテナンスしている Open Source Software である。
 
 ![devstats2](https://user-images.githubusercontent.com/1287154/164572553-29b8a02a-a18b-44d0-8150-f3d618b9c246.jpg)
 
+gharchive 以外のデータソースとして、git リポジトリと github API がある。
+- git リポジトリは、各コミットでどの程度ファイルを変更しているのかなど詳細を分析するために利用する。
+- github API は labels や milestones の情報を取得するために利用する。他の情報も API 経由で取れるが Rate Limit に引っかかるので取っていない。
+
 gharchive
 ---------
 Open Source 開発者は世界中で数百万のプロジェクトで共に働いている。コードを書き、ドキュメントを整備し、バグを修正・報告したり様々なことをしている。
-GH Archive は公の GitHub タイムラインを記録し、アーカイブし、そして更なる分析のためにアーカイブしたデータに容易にアクセスできるようにするものだ。
+GH Archive は公の github タイムラインを記録し、アーカイブし、そして更なる分析のためにアーカイブしたデータに容易にアクセスできるようにするものだ。
 
 github は20種類以上のイベントを提供している。
 たとえば新たな commit, fork, 新たなチケットの作成、コメント投稿などのイベントだ。
@@ -24,6 +28,7 @@ gharchive は REST API を通してクライアントにそれらの集計情報
 ```
 $ wget https://data.gharchive.org/2015-01-01-15.json.gz
 ```
+ただし、devstats では gharchive は REST API 経由ではなく PostgreSQL データベースに格納している。
 
 devstats はどのような種類のイベントを github から集計しているか
 ----------------------------------------------------------
