@@ -19,3 +19,22 @@ Kubespray では以下の設定によって、簡単に Kata Container を利用
 kata_containers_enabled: true
 ```
 なお、Kata Container は実際に動作する仮想マシン（コンテナの代替）として QEMU や Firecracker が利用可能だが、現時点で Kubespray (v2.18) では QEMU しか選択できないため、QEMU を利用する。
+
+Kubespray では Vagrantfile が提供されているため、それを使って評価環境を作成する。
+```
+$ git diff
+diff --git a/inventory/sample/group_vars/k8s_cluster/k8s-cluster.yml b/inventory/sample/group_vars/k8s_cluster/k8s-cluster.yml
+index 81984333..94dbd8c6 100644
+--- a/inventory/sample/group_vars/k8s_cluster/k8s-cluster.yml
++++ b/inventory/sample/group_vars/k8s_cluster/k8s-cluster.yml
+@@ -206,7 +206,7 @@ dns_domain: "{{ cluster_name }}"
+ container_manager: containerd
+ 
+ # Additional container runtimes
+-kata_containers_enabled: false
++kata_containers_enabled: true
+ 
+ kubeadm_certificate_key: "{{ lookup('password', credentials_dir + '/kubeadm_certificate_key.creds length=64 chars=hexdigits') | lower }}"
+$
+$ vagrant up
+```
