@@ -1,6 +1,7 @@
 Welcome to the try-kubernetes wiki!
 
 Kubernetes 周辺技術、動向に関する情報を整理する。
+- [OCI Runtime の確認方法](https://github.com/oomichi/try-kubernetes/wiki/OCI-Runtime-%E3%81%AE%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95)
 - [devstats: 開発貢献数の計算方法](https://github.com/oomichi/try-kubernetes/wiki/devstats:-%E9%96%8B%E7%99%BA%E8%B2%A2%E7%8C%AE%E6%95%B0%E3%81%AE%E8%A8%88%E7%AE%97%E6%96%B9%E6%B3%95)
 - [Vagrant環境整備](https://github.com/oomichi/try-kubernetes/wiki/Vagrant%E7%92%B0%E5%A2%83%E6%95%B4%E5%82%99)
 - [Rook Cephを使った際の性能問題](https://github.com/oomichi/try-kubernetes/wiki/Rook-Ceph%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%9A%9B%E3%81%AE%E6%80%A7%E8%83%BD%E5%95%8F%E9%A1%8C)
