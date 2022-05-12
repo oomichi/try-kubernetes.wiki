@@ -10,3 +10,12 @@ $ kubectl get nodes -o yaml
 ...
 ```
 ここでは OCI Runtime の確認方法を記述する。
+
+OCI Runtimeの変更
+-----------------
+デフォルトでは RunC が OCI Runtime として使われるが、ここでは Kata Container を OCI Runtime として使い、Kata Container が使われていることを確認する方法を調べる。
+Kubespray では以下の設定によって、簡単に Kata Container を利用できる。
+```
+kata_containers_enabled: true
+```
+なお、Kata Container は実際に動作する仮想マシン（コンテナの代替）として QEMU や Firecracker が利用可能だが、現時点で Kubespray (v2.18) では QEMU しか選択できないため、QEMU を利用する。
