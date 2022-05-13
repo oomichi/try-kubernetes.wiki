@@ -14,7 +14,7 @@ $ kubectl get nodes -o yaml
 OCI Runtimeの変更
 -----------------
 デフォルトでは RunC が OCI Runtime として使われるが、ここでは Kata Container を OCI Runtime として使い、Kata Container が使われていることを確認する方法を調べる。
-Kubespray では以下の設定によって、簡単に Kata Container を利用できる。
+Kubespray では以下の設定によって、簡単に Kata Container を利用できる環境を作れる。
 ```
 kata_containers_enabled: true
 ```
@@ -91,12 +91,33 @@ kube-scheduler-k8s-1              1/1     Running   1          9m17s
 nodelocaldns-kmzkd                1/1     Running   0          7m56s
 $
 ```
-Linux プロセスを見ると kata-container が動いていることが分かる。
+なお、デフォルトでは runc が使われており、Kata Container 用の RuntimeClass kata-qemu が作られているので、それを指定することで Kata Container を使った  Pod が作られる。
 ```
-$ ps -ef
-[..]
-root         863       1  0 00:52 ?        00:00:00 /opt/kata/bin/containerd-shim-kata-v2 -namespace k8s.io -address /run/containerd/containerd.sock -publish-binary /usr/local/bin/containerd -id 4e985e15ae192fa9079eab6166e2f92fb4afedc242d6fe18609db07acb4dd909
-root         864       1  0 00:52 ?        00:00:00 /opt/kata/bin/containerd-shim-kata-v2 -namespace k8s.io -address /run/containerd/containerd.sock -publish-binary /usr/local/bin/containerd -id 0d1166ea5df7199619cccb377a98421cfb9d6318acd44574351220dc8d1a31db
+$ kubectl get runtimeclass
+NAME        HANDLER     AGE
+kata-qemu   kata-qemu   3m34s
+$
+$ cat nginx.yaml 
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod
+spec:
+  runtimeClassName: kata-qemu
+  containers:
+  - name: nginx
+    image: nginx:1.14.2
+    ports:
+    - containerPort: 80
+$
+$ kubectl apply -f nginx.yaml
+```
+Kata Container 関連の Linux プロセスが作られていることを確認する。
+```
+$ ps -ef | grep kata
+root       24716       1  0 21:57 ?        00:00:00 /opt/kata/bin/containerd-shim-kata-v2 -namespace k8s.io -address /run/containerd/containerd.sock -publish-binary /usr/local/bin/containerd -id aedc0c2888327383ec2c63bfbed1f96253534bc47cd6bb3e07bf9ffb1a6fe367
+root       24738   24716  0 21:57 ?        00:00:00 /opt/kata/libexec/kata-qemu/virtiofsd --syslog -o cache=always -o no_posix_lock -o source=/run/kata-containers/shared/sandboxes/aedc0c2888327383ec2c63bfbed1f96253534bc47cd6bb3e07bf9ffb1a6fe367/shared --fd=3 -f --thread-pool-size=1
+root       24744       1  2 21:57 ?        00:00:03 /opt/kata/bin/qemu-system-x86_64 -name sandbox-aedc0c2888327383ec2c63bfbed1f96253534bc47cd6bb3e07bf9ffb1a6fe367 -uuid b0a8a3ba-1970-4722-8205-7a6a1ac506b5 -machine q35,accel=kvm,kernel_irqchip=on,nvdimm=on -cpu host,pmu=off
 ```
 
 nerdctl コマンド一覧
