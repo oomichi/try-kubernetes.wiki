@@ -38,6 +38,65 @@ index 81984333..94dbd8c6 100644
  kubeadm_certificate_key: "{{ lookup('password', credentials_dir + '/kubeadm_certificate_key.creds length=64 chars=hexdigits') | lower }}"
 $
 $ vagrant up
+...
+PLAY RECAP *********************************************************************
+k8s-1                      : ok=813  changed=224  unreachable=0    failed=0    skipped=1131 rescued=0    ignored=5   
+localhost                  : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+Friday 13 May 2022  00:06:31 +0000 (0:00:00.049)       0:18:03.755 ************ 
+=============================================================================== 
+container-engine/kata-containers : download_file | Download item ------- 95.62s
+download : download_file | Download item ------------------------------- 76.97s
+download : download_file | Download item ------------------------------- 67.03s
+download : download_file | Download item ------------------------------- 33.12s
+container-engine/kata-containers : kata-containers | Copy kata-containers binary -- 28.67s
+download : download_file | Download item ------------------------------- 28.25s
+download : download_container | Download image if required ------------- 27.87s
+kubernetes/preinstall : Update package management cache (APT) ---------- 24.63s
+kubernetes/control-plane : kubeadm | Initialize first master ----------- 23.24s
+download : download_container | Download image if required ------------- 22.54s
+container-engine/crictl : download_file | Download item ---------------- 21.40s
+download : download_container | Download image if required ------------- 20.53s
+container-engine/containerd : download_file | Download item ------------ 18.38s
+download : download_file | Download item ------------------------------- 16.09s
+container-engine/nerdctl : download_file | Download item --------------- 15.64s
+kubernetes-apps/network_plugin/flannel : Flannel | Wait for flannel subnet.env file presence -- 14.41s
+download : download_file | Download item ------------------------------- 13.06s
+kubernetes/preinstall : Install packages requirements ------------------ 11.48s
+download : download_container | Download image if required ------------- 11.01s
+container-engine/runc : download_file | Download item ------------------ 10.73s
+$
+```
+vagrant up成功。
+Kubernetes が正常動作していることを確認する。
+```
+$ vagrant ssh k8s-1
+$ mkdir .kube
+$ sudo cp /etc/kubernetes/admin.conf .kube/config
+$ sudo chmod 600 .kube/config 
+$ sudo chown vagrant .kube/config 
+$
+$ kubectl get nodes
+NAME    STATUS   ROLES                  AGE     VERSION
+k8s-1   Ready    control-plane,master   8m21s   v1.23.6
+$ kubectl -n kube-system get pods
+NAME                              READY   STATUS    RESTARTS   AGE
+coredns-76b4fb4578-8ntkd          1/1     Running   0          8m1s
+dns-autoscaler-7874cf6bcf-2l6qw   1/1     Running   0          7m57s
+kube-apiserver-k8s-1              1/1     Running   1          9m17s
+kube-controller-manager-k8s-1     1/1     Running   1          9m17s
+kube-flannel-fk627                1/1     Running   0          8m23s
+kube-proxy-5hggg                  1/1     Running   0          8m23s
+kube-scheduler-k8s-1              1/1     Running   1          9m17s
+nodelocaldns-kmzkd                1/1     Running   0          7m56s
+$
+```
+うん？ プロセスを見ると runc が動いているように見える。
+```
+$ ps -ef
+[..]
+root       18593       1  0 00:05 ?        00:00:00 /usr/local/bin/containerd-shim-runc-v2 -namespace k8s.io -id 12f96d49a3a436ded8f5b159c0fcf0402b8fc36917ae2ecc9dad5dfa75bca19f -address /run/containerd/containerd.sock
+root       18611       1  0 00:05 ?        00:00:00 /usr/local/bin/containerd-shim-runc-v2 -namespace k8s.io -id fb7b32848bb5bb3d55fb60f8b70bf68c969f40506c3bb18c041448a2e303e2ae -address /run/containerd/containerd.sock
 ```
 
 nerdctl コマンド一覧
