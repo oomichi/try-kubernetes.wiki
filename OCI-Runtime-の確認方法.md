@@ -39,3 +39,10 @@ index 81984333..94dbd8c6 100644
 $
 $ vagrant up
 ```
+
+nerdctl コマンド一覧
+--------------------
+
+- nerdctl info
+- nerdctl stats
+- nerdctl inspect
