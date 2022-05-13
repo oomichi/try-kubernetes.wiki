@@ -24,6 +24,19 @@ Kubespray では Vagrantfile が提供されているため、それを使って
 この Vagrantfile は特に指定しなければ inventory/sample 配下のインベントリが使われるため、ここではその配下のファイルで Kata Container を有効にしている。
 ```
 $ git diff
+diff --git a/inventory/sample/group_vars/all/containerd.yml b/inventory/sample/group_vars/all/containerd.yml
+index 78ed6636..801114c0 100644
+--- a/inventory/sample/group_vars/all/containerd.yml
++++ b/inventory/sample/group_vars/all/containerd.yml
+@@ -5,7 +5,7 @@
+ # containerd_state_dir: "/run/containerd"
+ # containerd_oom_score: 0
+ 
+-# containerd_default_runtime: "runc"
++containerd_default_runtime: kata-qemu
+ # containerd_snapshotter: "native"
+ 
+ # containerd_runc_runtime:
 diff --git a/inventory/sample/group_vars/k8s_cluster/k8s-cluster.yml b/inventory/sample/group_vars/k8s_cluster/k8s-cluster.yml
 index 81984333..94dbd8c6 100644
 --- a/inventory/sample/group_vars/k8s_cluster/k8s-cluster.yml
@@ -91,12 +104,12 @@ kube-scheduler-k8s-1              1/1     Running   1          9m17s
 nodelocaldns-kmzkd                1/1     Running   0          7m56s
 $
 ```
-うん？ プロセスを見ると runc が動いているように見える。
+Linux プロセスを見ると kata-container が動いていることが分かる。
 ```
 $ ps -ef
 [..]
-root       18593       1  0 00:05 ?        00:00:00 /usr/local/bin/containerd-shim-runc-v2 -namespace k8s.io -id 12f96d49a3a436ded8f5b159c0fcf0402b8fc36917ae2ecc9dad5dfa75bca19f -address /run/containerd/containerd.sock
-root       18611       1  0 00:05 ?        00:00:00 /usr/local/bin/containerd-shim-runc-v2 -namespace k8s.io -id fb7b32848bb5bb3d55fb60f8b70bf68c969f40506c3bb18c041448a2e303e2ae -address /run/containerd/containerd.sock
+root         863       1  0 00:52 ?        00:00:00 /opt/kata/bin/containerd-shim-kata-v2 -namespace k8s.io -address /run/containerd/containerd.sock -publish-binary /usr/local/bin/containerd -id 4e985e15ae192fa9079eab6166e2f92fb4afedc242d6fe18609db07acb4dd909
+root         864       1  0 00:52 ?        00:00:00 /opt/kata/bin/containerd-shim-kata-v2 -namespace k8s.io -address /run/containerd/containerd.sock -publish-binary /usr/local/bin/containerd -id 0d1166ea5df7199619cccb377a98421cfb9d6318acd44574351220dc8d1a31db
 ```
 
 nerdctl コマンド一覧
