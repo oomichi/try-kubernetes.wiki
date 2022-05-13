@@ -24,19 +24,6 @@ Kubespray では Vagrantfile が提供されているため、それを使って
 この Vagrantfile は特に指定しなければ inventory/sample 配下のインベントリが使われるため、ここではその配下のファイルで Kata Container を有効にしている。
 ```
 $ git diff
-diff --git a/inventory/sample/group_vars/all/containerd.yml b/inventory/sample/group_vars/all/containerd.yml
-index 78ed6636..801114c0 100644
---- a/inventory/sample/group_vars/all/containerd.yml
-+++ b/inventory/sample/group_vars/all/containerd.yml
-@@ -5,7 +5,7 @@
- # containerd_state_dir: "/run/containerd"
- # containerd_oom_score: 0
- 
--# containerd_default_runtime: "runc"
-+containerd_default_runtime: kata-qemu
- # containerd_snapshotter: "native"
- 
- # containerd_runc_runtime:
 diff --git a/inventory/sample/group_vars/k8s_cluster/k8s-cluster.yml b/inventory/sample/group_vars/k8s_cluster/k8s-cluster.yml
 index 81984333..94dbd8c6 100644
 --- a/inventory/sample/group_vars/k8s_cluster/k8s-cluster.yml
