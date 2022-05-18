@@ -13,3 +13,7 @@ Kubernetes クラスタにおいて各ノードで稼働する Container Runtime
 CRI は kubelet と Container Runtime がコミュニケーションを行うための主要プロトコルである。
 CRI は gRPC プロトコルで定義されている。
 ```
+gRPC では特定のプログラミング言語に依存しない形で通信プロトコルを .proto というファイルで定義できる。
+CRI の定義は https://github.com/kubernetes/cri-api/blob/c75ef5b/pkg/apis/runtime/v1/api.proto にある。
+疑問「CRI って Kubernetes に依存しないものと思っていたが、なんで kubernetes 配下のリポジトリで管理されているんだ？」
+
