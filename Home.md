@@ -17,3 +17,4 @@ Kubernetes 周辺技術、動向に関する情報を整理する。
 - [Kubernetes Pod, Docker container, Linux cgroupの連携](https://github.com/oomichi/try-kubernetes/wiki/Kubernetes-Pod,-Docker-container,-Linux-cgroup%E3%81%AE%E9%80%A3%E6%90%BA)
 - [cgroup v2の説明 - 意訳「Understanding the new control groups API」](https://github.com/oomichi/try-kubernetes/wiki/%E6%84%8F%E8%A8%B3%E3%80%8CUnderstanding-the-new-control-groups-API%E3%80%8D)
 - [cAdvisor](https://github.com/oomichi/try-kubernetes/wiki/cAdvisor)
+- [Virtual Machine Image](https://github.com/oomichi/try-kubernetes/wiki/Virtual-machine-image%E5%A4%89%E6%8F%9B)
