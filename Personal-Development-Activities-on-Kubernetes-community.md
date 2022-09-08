@@ -3,3 +3,4 @@ For Kubernetes v1.26: https://k8s.devstats.cncf.io/d/66/developer-activity-count
 | Date | No | Activities |
 |------|----|------------|
 | 9/8  | 190| 22 |
+| 9/9  | 190| 22 |
