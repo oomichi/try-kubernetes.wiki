@@ -22,4 +22,5 @@ For Kubernetes v1.26: https://k8s.devstats.cncf.io/d/66/developer-activity-count
 | 9/30  | 89| 129 |
 |10/3  | 89| 129 |
 |10/4  | 89| 129 |
+|10/5  | 89| 129 |
 
