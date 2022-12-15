@@ -1,0 +1,6 @@
+For Kubernetes v1.26: https://k8s.devstats.cncf.io/d/66/developer-activity-counts-by-companies?orgId=1&var-period_name=v1.26.0%20-%20now&var-metric=contributions&var-repogroup_name=All&var-repo_name=kubernetes%2Fkubernetes&var-country_name=All&var-companies=All
+
+| Date | No | Activities |
+|------|----|------------|
+| 12/15 | 98 | 8 |
+|   | | |
