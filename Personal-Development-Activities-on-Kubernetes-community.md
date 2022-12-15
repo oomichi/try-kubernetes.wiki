@@ -1,1 +1,2 @@
 - [Kubernetes v1.26](https://github.com/oomichi/try-kubernetes/wiki/Personal-Development-Activities-for-Kubernetes-v1.26)
+- [Kubernetes v1.27](https://github.com/oomichi/try-kubernetes/wiki/Personal-Development-Activities-for-Kubernetes-v1.27)
