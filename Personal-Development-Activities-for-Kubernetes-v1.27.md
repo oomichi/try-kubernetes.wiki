@@ -1,4 +1,4 @@
-For Kubernetes v1.26: https://k8s.devstats.cncf.io/d/66/developer-activity-counts-by-companies?orgId=1&var-period_name=v1.26.0%20-%20now&var-metric=contributions&var-repogroup_name=All&var-repo_name=kubernetes%2Fkubernetes&var-country_name=All&var-companies=All
+For Kubernetes v1.27: https://k8s.devstats.cncf.io/d/66/developer-activity-counts-by-companies?orgId=1&var-period_name=v1.26.0%20-%20now&var-metric=contributions&var-repogroup_name=All&var-repo_name=kubernetes%2Fkubernetes&var-country_name=All&var-companies=All
 
 | Date | No | Activities |
 |------|----|------------|
@@ -12,4 +12,5 @@ For Kubernetes v1.26: https://k8s.devstats.cncf.io/d/66/developer-activity-count
 | 12/23 | 63 | 70 |
 | 12/24 | 52 | 98 |
 | 12/26 | 52 | 98 |
+| 12/27 | 45 | 109 |
 |   | | |
