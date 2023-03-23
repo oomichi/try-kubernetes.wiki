@@ -1,6 +1,7 @@
 Welcome to the try-kubernetes wiki!
 
 Kubernetes 周辺技術、動向に関する情報を整理する。
+- [Dockerfile:Multi-stage-build](https://github.com/oomichi/try-kubernetes/wiki/Dockerfile:-Multi-stage-build)
 - [Microservices移行戦略](https://github.com/oomichi/try-kubernetes/wiki/Microservices%E3%81%B8%E3%81%AE%E7%A7%BB%E8%A1%8C%E6%88%A6%E7%95%A5)
 - [CIパイプライン整備](https://github.com/oomichi/try-kubernetes/wiki/CI%E3%83%91%E3%82%A4%E3%83%97%E3%83%A9%E3%82%A4%E3%83%B3%E6%95%B4%E5%82%99)
 - [コンテナ管理コマンド skopeo](https://github.com/oomichi/try-kubernetes/wiki/%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E7%AE%A1%E7%90%86%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89-skopeo)
