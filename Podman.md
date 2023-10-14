@@ -37,6 +37,43 @@ CONTAINER ID  IMAGE                            COMMAND     CREATED        STATUS
 55c9a36ebd44  docker.io/library/python:latest  python3     8 seconds ago  Up 8 seconds ago              laughing_kowalevski
 $
 ```
+コンテナのストップ
+```
+$ podman stop 55c9a36ebd44
+55c9a36ebd44
+$
+$ podman ps
+CONTAINER ID  IMAGE       COMMAND     CREATED     STATUS      PORTS       NAMES
+$
+$ podman ps -a
+CONTAINER ID  IMAGE                                    COMMAND               CREATED         STATUS
+  PORTS                   NAMES
+1cdfa20f0dbc  k8s.gcr.io/pause:3.5                                           4 days ago      Created
+  0.0.0.0:8080->8443/tcp  4058843aef63-infra
+42e4f2549bf2  quay.io/centos7/httpd-24-centos7:latest  /usr/bin/run-http...  4 days ago      Created
+  0.0.0.0:8080->8443/tcp  httpd_in_pod
+55c9a36ebd44  docker.io/library/python:latest          python3               18 minutes ago  Exited (137) 48 seconds ago                          laughing_kowalevski
+$
+```
+Kubernetesマニフェストの利用
+```
+$ cat podman-nginx.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-podman
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+    ports:
+    - containerPort: 80
+  restartPolicy: Never
+$
+$ podman play kube podman-nginx.yaml
+Error: short-name "nginx" did not resolve to an alias and no unqualified-search registries are defined in "/etc/containers/registries.conf"
+$
+```
 
 マニフェストの書き方
 ----
