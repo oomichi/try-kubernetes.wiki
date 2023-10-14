@@ -110,3 +110,18 @@ POD ID        NAME          STATUS      CREATED             INFRA ID      # OF C
 135b2c790ddb  nginx-podman  Running     About a minute ago  7e3553441f26  2
 $
 ```
+Podの削除 其2
+```
+$ podman pod ps
+POD ID        NAME          STATUS      CREATED         INFRA ID      # OF CONTAINERS
+135b2c790ddb  nginx-podman  Running     10 minutes ago  7e3553441f26  2
+4058843aef63  pod-sample    Created     4 days ago      1cdfa20f0dbc  2
+$
+$ podman pod rm pod-sample
+4058843aef63a7da4cc87ee7ebbe0b920f1615ad886b356610f1ff17157443c1
+$
+$ podman pod ps
+POD ID        NAME          STATUS      CREATED         INFRA ID      # OF CONTAINERS
+135b2c790ddb  nginx-podman  Running     10 minutes ago  7e3553441f26  2
+$
+```
