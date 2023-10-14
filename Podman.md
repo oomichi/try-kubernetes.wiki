@@ -68,12 +68,45 @@ metadata:
 spec:
   containers:
   - name: nginx
-    image: nginx
+    image: docker.io/library/nginx:1.25.2
     ports:
     - containerPort: 80
   restartPolicy: Never
 $
+```
+マニフェストを使ったPodのデプロイ
+```
 $ podman play kube podman-nginx.yaml
-Error: short-name "nginx" did not resolve to an alias and no unqualified-search registries are defined in "/etc/containers/registries.conf"
+Trying to pull docker.io/library/nginx:1.25.2...
+Getting image source signatures
+Copying blob 4dfff0708538 done
+Copying blob 2135e49ace4b done
+Copying blob 6f35ab6f1400 done
+Copying blob a378f10b3218 done
+Copying blob 6c538b49fa4a done
+Copying blob c843f6b280ce done
+Copying blob d57731fb9008 done
+Copying config bc649bab30 done
+Writing manifest to image destination
+Storing signatures
+Pod:
+b7c82351bcb9565be1ffd5c759ee804ceec796567db33be76f1d832816775419
+Container:
+64eed0519d992c956523b51ccd707228d73350bfe1f577edd59459c30805e04d
+$
+```
+Podの削除
+```
+$ podman play kube --down podman-nginx.yaml
+Pods stopped:
+b7c82351bcb9565be1ffd5c759ee804ceec796567db33be76f1d832816775419
+Pods removed:
+b7c82351bcb9565be1ffd5c759ee804ceec796567db33be76f1d832816775419
+```
+Podの確認
+```
+$ podman pod ps
+POD ID        NAME          STATUS      CREATED             INFRA ID      # OF CONTAINERS
+135b2c790ddb  nginx-podman  Running     About a minute ago  7e3553441f26  2
 $
 ```
