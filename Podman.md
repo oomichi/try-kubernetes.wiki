@@ -55,7 +55,10 @@ CONTAINER ID  IMAGE                                    COMMAND               CRE
 55c9a36ebd44  docker.io/library/python:latest          python3               18 minutes ago  Exited (137) 48 seconds ago                          laughing_kowalevski
 $
 ```
-Kubernetesマニフェストの利用
+
+マニフェストの書き方
+----
+
 ```
 $ cat podman-nginx.yaml
 apiVersion: v1
@@ -74,6 +77,3 @@ $ podman play kube podman-nginx.yaml
 Error: short-name "nginx" did not resolve to an alias and no unqualified-search registries are defined in "/etc/containers/registries.conf"
 $
 ```
-
-マニフェストの書き方
-----
