@@ -1,6 +1,7 @@
 Welcome to the try-kubernetes wiki!
 
 Kubernetes 周辺技術、動向に関する情報を整理する。
+- [[The Twelve-Factor Appの理解]]
 - [[Azure VM diskサイズ変更]]
 - [[Podman]]
 - [Dockerfile:Multi-stage-build](https://github.com/oomichi/try-kubernetes/wiki/Dockerfile:-Multi-stage-build)
