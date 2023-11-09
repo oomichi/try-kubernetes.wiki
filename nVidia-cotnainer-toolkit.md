@@ -12,7 +12,8 @@ NVIDIA GPUを活用するためにコンテナの設定を自動化するコン�
 製品ドキュメントにはアーキテクチャ概要、プラットフォームサポート、そしてインストレーションガイド、ユーザーガイドが含まれている。
 製品ドキュメントは https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html
 
-- Getting Startd
+Getting Startd
+---
 NVIDIA driverがホストシステムのLinuxディストリビューションにインストールされている必要がある。
 NVIDIA driverは https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html を参考にインストール。
 CUDA Toolkitはホストシステムにインストールされている必要はない。
