@@ -47,3 +47,9 @@ ERRO[0000] unrecognized runtime 'podman'
 podmanは高位ランタイムであり、下位ランタイムOCIを直接呼び出すため containerdは使わない。
 よって他のオプション docker, containerd, cri-oはpodman用には指定できない。
 （podmanはcontainerdを使っているのでは、と予想したが誤解だった）
+```
+$ nvidia-ctk --version
+NVIDIA Container Toolkit CLI version 1.14.3
+commit: 53b24618a542025b108239fe602e66e912b7d6e2
+```
+https://github.com/NVIDIA/nvidia-container-toolkit/tags を参考にすると最新タグは v1.14.3 なので最新版になっている。
