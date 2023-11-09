@@ -53,3 +53,4 @@ NVIDIA Container Toolkit CLI version 1.14.3
 commit: 53b24618a542025b108239fe602e66e912b7d6e2
 ```
 https://github.com/NVIDIA/nvidia-container-toolkit/tags を参考にすると最新タグは v1.14.3 なので最新版になっている。
+https://github.com/NVIDIA/nvidia-container-toolkit/commit/3f7dce202a8a4efb6ab0819175a5dbba5c2c6ddf でpodman関連コードが削除されている？
