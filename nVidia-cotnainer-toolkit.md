@@ -44,3 +44,6 @@ sudo apt-get install -y nvidia-container-toolkit
 $ sudo nvidia-ctk runtime configure --runtime=podman
 ERRO[0000] unrecognized runtime 'podman'
 ```
+podmanは高位ランタイムであり、下位ランタイムOCIを直接呼び出すため containerdは使わない。
+よって他のオプション docker, containerd, cri-oはpodman用には指定できない。
+（podmanはcontainerdを使っているのでは、と予想したが誤解だった）
