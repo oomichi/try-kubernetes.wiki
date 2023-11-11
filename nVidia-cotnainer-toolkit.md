@@ -86,6 +86,12 @@ CDI specification fileを生成する。
 ```
 $ sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
 ```
+上記のコマンドが公式サイトにあったが、実行してみたところ下記のエラーが発生した。
+```
+$ sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
+INFO[0000] Auto-detected mode as "nvml"
+ERRO[0000] failed to generate CDI spec: failed to create device CDI specs: failed to initalize NVML: ERROR_LIBRARY_NOT_FOUND
+```
 生成されたデバイス名を確認する。
 ```
 $ nvidia-ctk cdi list
