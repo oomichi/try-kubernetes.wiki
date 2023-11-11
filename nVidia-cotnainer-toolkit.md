@@ -69,3 +69,24 @@ the specification to ensure that a device is available in a container.
 CDI simplifies adding support for devices such as NVIDIA GPUs because the
 specification is applicable to all container runtimes that support CDI.
 ```
+
+CDI説明
+=======
+
+前提条件
+--------
+- nVidia container toolkit をインストールする
+- nVidia GPU driver をインストールする
+
+手順
+----
+（これらの手順はホストOSで実行する？）
+
+CDI specification fileを生成する。
+```
+$ sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
+```
+生成されたデバイス名を確認する。
+```
+$ nvidia-ctk cdi list
+```
