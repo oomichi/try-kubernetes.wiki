@@ -54,3 +54,18 @@ commit: 53b24618a542025b108239fe602e66e912b7d6e2
 ```
 https://github.com/NVIDIA/nvidia-container-toolkit/tags を参考にすると最新タグは v1.14.3 なので最新版になっている。
 よく読んだら https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html#configuring-podman に記載があった。
+
+podmanを使う場合はCDI（Container Device Interface）を使うらしい。
+CDIはCSIとかCNIと同じようにコンテナがOS機能（今回はデバイス）を使うためのものっぽい。
+nVidia container toolkit のv1.12.0 から使えるようになった。
+上記のように最新がv1.14.3なので比較的最近実装された機能。
+
+以下、CDIの説明
+```
+CDI is an open specification for container runtimes that abstracts what
+access to a device, such as an NVIDIA GPU, means, and standardizes access
+across container runtimes. Popular container runtimes can read and process
+the specification to ensure that a device is available in a container.
+CDI simplifies adding support for devices such as NVIDIA GPUs because the
+specification is applicable to all container runtimes that support CDI.
+```
