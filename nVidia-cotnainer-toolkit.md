@@ -92,6 +92,25 @@ $ sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
 INFO[0000] Auto-detected mode as "nvml"
 ERRO[0000] failed to generate CDI spec: failed to create device CDI specs: failed to initalize NVML: ERROR_LIBRARY_NOT_FOUND
 ```
+多分、ホストOSに「nVidia GPU driver」がインストールできていない？　「nVidia GPU driver」のインストール方法を調べる。
+
+nVidia GPU driverインストール
+----------------------------
+推奨ドライバを調べる。
+```
+$ sudo apt update -y
+$ sudo apt install -y ubuntu-drivers-common alsa-utils
+```
+nVidia devicesが表示されるか確認する。
+```
+$ ubuntu-drivers devices
+$
+```
+何も表示されないので、GPU無しのVMを使ってしまっているかもしれない。
+当該のAzure VMをAzureダッシュボードで確認する。
+
+
+
 生成されたデバイス名を確認する。
 ```
 $ nvidia-ctk cdi list
