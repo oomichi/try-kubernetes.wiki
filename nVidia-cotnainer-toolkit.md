@@ -201,3 +201,19 @@ $ sudo apt-get update
 $ sudo apt-get -y upgrade
 $ sudo apt-get -y install podman
 ```
+Ubuntu 20.04の場合、上記の手順でインストールしても podman コマンドが下記のようにエラー
+```
+$ podman --version
+podman: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.32' not found (required by podman)
+podman: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.33' not found (required by podman)
+podman: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.34' not found (required by podman)
+```
+/etc/apt/sources.list に
+```
+deb http://security.ubuntu.com/ubuntu jammy-security main 
+```
+を追加し、新しい glibc をインストールする。
+```
+sudo apt update
+sudo apt install libc6
+```
