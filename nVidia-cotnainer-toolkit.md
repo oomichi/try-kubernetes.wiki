@@ -145,8 +145,17 @@ driver   : nvidia-driver-535-server - distro non-free
 driver   : nvidia-driver-535-open - distro non-free
 driver   : xserver-xorg-video-nouveau - distro free builtin
 ```
-
+CDI設定ファイルを作成する。
+```
+$ sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
+INFO[0000] Auto-detected mode as "nvml"
+...
+INFO[0000] Generated CDI spec with version 0.5.0
+```
 生成されたデバイス名を確認する。
 ```
 $ nvidia-ctk cdi list
+INFO[0000] Found 2 CDI devices
+nvidia.com/gpu=0
+nvidia.com/gpu=all
 ```
