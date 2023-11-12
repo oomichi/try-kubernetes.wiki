@@ -127,8 +127,8 @@ https://learn.microsoft.com/ja-JP/azure/virtual-machines/ncv3-series
 
 Standard_NC24s_v3 だと 24vCPUs、448GiBメモリ、4GPUs。これは高そう。。
 Standard_NC6s_v3 で一時的に試してみるか。。
-- Standard_NC6s_v3でも$2,233.8000/月、かなり高額。。
-- Standard_NC24ads_A100_v4は$3,485.7500/月
+- Standard_NC6s_v3でも$2,233/月、かなり高額。。
+- Standard_NC24ads_A100_v4は$3,485/月
 
 Standard_NC24ads_A100_v4 VMで実行してみたところ、nvidia-driverが表示される。
 ```
@@ -180,3 +180,14 @@ Storing signatures
 Error: stat nvidia.com/gpu=all: no such file or directory
 ```
 エラー発生。
+[nVidia公式ドキュメント](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html#running-a-workload-with-cdi) には下記の記述がある。
+```
+In the case of podman, for example, releases as of v4.1.0 include support for specifying CDI devices in the --device argument.
+```
+一方、利用中の podman は
+```
+$ podman --version
+podman version 3.4.2
+```
+podman の最新は現在 [v4.7.2](https://github.com/containers/podman/releases/tag/v4.7.2)
+これをインストールする必要がある。
