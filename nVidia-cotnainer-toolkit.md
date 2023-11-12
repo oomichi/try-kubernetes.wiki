@@ -159,3 +159,24 @@ INFO[0000] Found 2 CDI devices
 nvidia.com/gpu=0
 nvidia.com/gpu=all
 ```
+既存のStandard_NC24ads_A100_v4 VMがUbuntu20.04だったので以下の手順でpodman をインストールする。（Ubuntu 22.04なら普通に apt install で podman をインストール可能）
+```
+$ export VERSION_ID=20.04
+$ echo "deb http://download.opensuse.org/repositories/devel:/kubic:/libcontainers:/stable/xUbuntu_${VERSION_ID}/ /" | sudo tee /etc/apt/sources.list.d/devel:kubic:libcontainers:stable.list
+$ wget -nv https://download.opensuse.org/repositories/devel:kubic:libcontainers:stable/xUbuntu_${VERSION_ID}/Release.key -O- | sudo apt-key add -
+$ sudo apt update
+$ sudo apt install -y podman
+```
+podmanコマンドで GPUを使ったコンテナを起動する。
+```
+$ podman run --rm --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
+Resolved "ubuntu" as an alias (/etc/containers/registries.conf.d/000-shortnames.conf)
+Trying to pull docker.io/library/ubuntu:latest...
+Getting image source signatures
+Copying blob aece8493d397 done
+Copying config e4c5895818 done
+Writing manifest to image destination
+Storing signatures
+Error: stat nvidia.com/gpu=all: no such file or directory
+```
+エラー発生。
