@@ -129,6 +129,7 @@ Standard_NC24s_v3 だと 24vCPUs、448GiBメモリ、4GPUs。これは高そう�
 Standard_NC6s_v3 で一時的に試してみるか。。
 
 Standard_NC6s_v3でも$2,233.8000/月、かなり高額。。
+Standard_NC24ads_A100_v4は$3,485.7500/月
 
 生成されたデバイス名を確認する。
 ```
