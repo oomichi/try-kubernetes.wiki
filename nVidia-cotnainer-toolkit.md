@@ -130,6 +130,22 @@ Standard_NC6s_v3 で一時的に試してみるか。。
 - Standard_NC6s_v3でも$2,233.8000/月、かなり高額。。
 - Standard_NC24ads_A100_v4は$3,485.7500/月
 
+Standard_NC24ads_A100_v4 VMで実行してみたところ、nvidia-driverが表示される。
+```
+$ sudo ubuntu-drivers devices
+== /sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/VMBUS:00/00000081-0001-0000-3130-444532304235/pci0001:00/0001:00:00.0 ==
+modalias : pci:v000010DEd000020B5sv000010DEsd00001533bc03sc02i00
+vendor   : NVIDIA Corporation
+manual_install: True
+driver   : nvidia-driver-525-server - distro non-free
+driver   : nvidia-driver-535-server-open - distro non-free recommended
+driver   : nvidia-driver-470-server - distro non-free
+driver   : nvidia-driver-525-open - distro non-free
+driver   : nvidia-driver-535-server - distro non-free
+driver   : nvidia-driver-535-open - distro non-free
+driver   : xserver-xorg-video-nouveau - distro free builtin
+```
+
 生成されたデバイス名を確認する。
 ```
 $ nvidia-ctk cdi list
