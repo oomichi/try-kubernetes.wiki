@@ -229,3 +229,4 @@ $ podman run --rm --device nvidia.com/gpu=all --security-opt=label=disable ubunt
 ERRO[0000] Removing container 5bf936022c5c523951360e353d20471ba60cf828fbf8765c5068d7aa3216634e from runtime after creation failed
 Error: OCI runtime error: crun: /usr/bin/crun: /lib/x86_64-linux-gnu/libsystemd.so.0: version `LIBSYSTEMD_246' not found (required by /usr/bin/crun)
 ```
+ここまでやった段階で「Ubuntu 20.04」で作業を継続するのは筋が悪そうな感じがしてきたので、Ubuntu 22.04 でVMを作り直し。作業を再開。
