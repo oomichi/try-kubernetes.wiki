@@ -230,3 +230,24 @@ ERRO[0000] Removing container 5bf936022c5c523951360e353d20471ba60cf828fbf8765c50
 Error: OCI runtime error: crun: /usr/bin/crun: /lib/x86_64-linux-gnu/libsystemd.so.0: version `LIBSYSTEMD_246' not found (required by /usr/bin/crun)
 ```
 ここまでやった段階で「Ubuntu 20.04」で作業を継続するのは筋が悪そうな感じがしてきたので、Ubuntu 22.04 でVMを作り直し。作業を再開。
+
+Ubuntu 22.04 VM で以下のように失敗。
+```
+$ podman run --rm --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
+Resolved "ubuntu" as an alias (/etc/containers/registries.conf.d/shortnames.conf)
+Trying to pull docker.io/library/ubuntu:latest...
+Getting image source signatures
+Copying blob aece8493d397 done
+Copying config e4c5895818 done
+Writing manifest to image destination
+Storing signatures
+Error: crun: cannot stat `/lib/x86_64-linux-gnu/libEGL_nvidia.so.545.23.06`: No such file or directory: OCI runtime attempted to invoke a command that was not found
+```
+/lib/x86_64-linux-gnu/libEGL_nvidia.so.545.23.08 が代わりに存在する。。
+
+/etc/cdi/nvidia.yaml の内容が 545.23.06 になっている。
+これを書き換えてみる。→ 少し前進
+```
+$ podman run --rm --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
+Error: crun: cannot stat `/run/nvidia-persistenced/socket`: No such file or directory: OCI runtime attempted to invoke a command that was not found
+```
