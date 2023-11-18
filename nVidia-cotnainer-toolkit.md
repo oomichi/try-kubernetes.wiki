@@ -264,3 +264,58 @@ Error: crun: cannot stat `/run/nvidia-persistenced/socket`: No such file or dire
     - noexec
 ```
 少なくともホスト上はそのようなファイルがない。
+このファイルに関係しそうなサービスが inactive になっている。
+```
+$ systemctl status nvidia-persistenced.service
+○ nvidia-persistenced.service - NVIDIA Persistence Daemon
+     Loaded: loaded (/lib/systemd/system/nvidia-persistenced.service; enabled; vendor preset: enabled)
+     Active: inactive (dead) since Wed 2023-11-15 23:38:16 UTC; 2 days ago
+   Main PID: 21385 (code=exited, status=0/SUCCESS)
+        CPU: 4.476s
+
+Nov 15 23:38:14 gpu-ubuntu-22 systemd[1]: Stopping NVIDIA Persistence Daemon...
+Nov 15 23:38:14 gpu-ubuntu-22 nvidia-persistenced[21385]: Socket closed.
+Nov 15 23:38:14 gpu-ubuntu-22 nvidia-persistenced[21385]: device 0001:00:00.0 - persistence mode disabled.
+Nov 15 23:38:16 gpu-ubuntu-22 nvidia-persistenced[21385]: device 0001:00:00.0 - NUMA memory offlined.
+Nov 15 23:38:16 gpu-ubuntu-22 nvidia-persistenced[21385]: PID file unlocked.
+Nov 15 23:38:16 gpu-ubuntu-22 nvidia-persistenced[21385]: PID file closed.
+Nov 15 23:38:16 gpu-ubuntu-22 nvidia-persistenced[21385]: Shutdown (21385)
+Nov 15 23:38:16 gpu-ubuntu-22 systemd[1]: nvidia-persistenced.service: Deactivated successfully.
+Nov 15 23:38:16 gpu-ubuntu-22 systemd[1]: Stopped NVIDIA Persistence Daemon.
+Nov 15 23:38:16 gpu-ubuntu-22 systemd[1]: nvidia-persistenced.service: Consumed 4.476s CPU time.
+```
+マシン再起動後、active になった。
+```
+$ systemctl status nvidia-persistenced.service
+● nvidia-persistenced.service - NVIDIA Persistence Daemon
+     Loaded: loaded (/lib/systemd/system/nvidia-persistenced.service; enabled; vendor preset: enabled)
+     Active: active (running) since Sat 2023-11-18 10:23:44 UTC; 1min 46s ago
+    Process: 806 ExecStart=/usr/bin/nvidia-persistenced --verbose (code=exited, status=0/SUCCESS)
+   Main PID: 807 (nvidia-persiste)
+      Tasks: 1 (limit: 265722)
+     Memory: 24.5M
+        CPU: 2.026s
+     CGroup: /system.slice/nvidia-persistenced.service
+             └─807 /usr/bin/nvidia-persistenced --verbose
+
+Nov 18 10:23:42 gpu-ubuntu-22 systemd[1]: Starting NVIDIA Persistence Daemon...
+Nov 18 10:23:42 gpu-ubuntu-22 nvidia-persistenced[807]: Verbose syslog connection opened
+Nov 18 10:23:42 gpu-ubuntu-22 nvidia-persistenced[807]: Started (807)
+Nov 18 10:23:42 gpu-ubuntu-22 nvidia-persistenced[807]: device 0001:00:00.0 - registered
+Nov 18 10:23:44 gpu-ubuntu-22 nvidia-persistenced[807]: device 0001:00:00.0 - persistence mode enabled.
+Nov 18 10:23:44 gpu-ubuntu-22 nvidia-persistenced[807]: device 0001:00:00.0 - NUMA memory onlined.
+Nov 18 10:23:44 gpu-ubuntu-22 nvidia-persistenced[807]: Local RPC services initialized
+Nov 18 10:23:44 gpu-ubuntu-22 systemd[1]: Started NVIDIA Persistence Daemon.
+```
+`/run/nvidia-persistenced/socket` ファイルも存在する。
+```
+$ ls /run/nvidia-persistenced/socket
+/run/nvidia-persistenced/socket
+```
+podman コマンドも成功した。
+```
+$ podman run --rm --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
+GPU 0: NVIDIA A100 80GB PCIe (UUID: GPU-aa1b9613-0671-1a6f-a560-3dc6cb952c77)
+$ echo $?
+0
+```
