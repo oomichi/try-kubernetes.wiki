@@ -251,3 +251,16 @@ Error: crun: cannot stat `/lib/x86_64-linux-gnu/libEGL_nvidia.so.545.23.06`: No 
 $ podman run --rm --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
 Error: crun: cannot stat `/run/nvidia-persistenced/socket`: No such file or directory: OCI runtime attempted to invoke a command that was not found
 ```
+`/run/nvidia-persistenced/socket` ファイルは /etc/cdi/nvidia.yaml の下記の部分に含まれる。
+これによると、ホストの `/run/nvidia-persistenced/socket` をコンテナ内の `/run/nvidia-persistenced/socket` にマッピングしているように見える。
+```
+  - containerPath: /run/nvidia-persistenced/socket
+    hostPath: /run/nvidia-persistenced/socket
+    options:
+    - ro
+    - nosuid
+    - nodev
+    - bind
+    - noexec
+```
+少なくともホスト上はそのようなファイルがない。
