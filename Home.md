@@ -1,6 +1,7 @@
 Welcome to the try-kubernetes wiki!
 
 Kubernetes 周辺技術、動向に関する情報を整理する。
+- [[PythonによるnVidia GPUの利用方法]]
 - [[nVidia cotnainer toolkit]]
 - [[The Twelve-Factor Appの理解]]
 - [[Azure VM diskサイズ変更]]
