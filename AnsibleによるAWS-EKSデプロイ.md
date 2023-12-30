@@ -1,0 +1,12 @@
+Terraformもアレなため、AnsibleでIaCをする必要があった。
+Azure AKSは簡単にIaCできたが、AWS EKSはいろいろと大変そうなのでココに整理する。
+
+IAMの作成
+---------
+
+EKSクラスタを作成する前に、そのためのIAMを作成する必要がある。
+AnsibleでIAM作成を行う場合、community.aws.iam_role モジュールで行う。
+
+このモジュールで問題となるのが必須パラメータ assume_role_policy_document である。
+AssumeRole とは、AWS STS（Security Token Service）の一機能であり、IAMロールに設定した権限を一時的に使えるようにするためのToken（認証情報）を発行するものである。この一時的な認証情報は「アクセスキー」、「シークレットキー」、「セッショントークン」で構成される。
+
