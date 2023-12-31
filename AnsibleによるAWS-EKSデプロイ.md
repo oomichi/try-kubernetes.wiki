@@ -49,3 +49,76 @@ EKSクラスタにSubnetを割り当てるため、それを事前に作成す�
         Name: EKS Node Subnet
     register: eks_subnet_node
 ```
+
+Security Groupの作成
+-------------------
+```
+  - name: Create a security group
+    amazon.aws.ec2_security_group:
+      name: "{{ eks_name }}"
+      description: eks security group
+      region: "{{ region }}"
+      vpc_id: "{{ created_vpc.vpc.id }}"
+      rules:
+        - proto: tcp
+          from_port: 22
+          to_port: 22
+          cidr_ip: 0.0.0.0/0
+        - proto: tcp
+          from_port: 4321
+          to_port: 4321
+          cidr_ip: 0.0.0.0/0
+        - proto: tcp
+          from_port: 9017
+          to_port: 9017
+          cidr_ip: 0.0.0.0/0
+        - proto: tcp
+          from_port: 8000
+          to_port: 8000
+          cidr_ip: 0.0.0.0/0
+        - proto: tcp
+          from_port: 7890
+          to_port: 7890
+          cidr_ip: 0.0.0.0/0
+        - proto: tcp
+          from_port: 8765
+          to_port: 8765
+          cidr_ip: 0.0.0.0/0
+        - proto: tcp
+          from_port: 3389
+          to_port: 3389
+          cidr_ip: 0.0.0.0/0
+        - proto: tcp
+          from_port: 5432
+          to_port: 5432
+          cidr_ip: 0.0.0.0/0
+        - proto: tcp
+          from_port: 1230
+          to_port: 1240
+          cidr_ip: 0.0.0.0/0
+        - proto: tcp
+          from_port: 5005
+          to_port: 5005
+          cidr_ip: 0.0.0.0/0
+        - proto: tcp
+          from_port: 8080
+          to_port: 8080
+          cidr_ip: 0.0.0.0/0
+        - proto: tcp
+          from_port: 37939
+          to_port: 37939
+          cidr_ip: 0.0.0.0/0
+    register: created_security_group
+  - name: Create an EKS cluster
+    community.aws.eks_cluster:
+      name: "{{ eks_name }}"
+      region: "{{ region }}"
+      version: 1.28
+      role_arn: "{{ eks_role_arn }}"
+      subnets:
+        - "{{ eks_subnet_cp.subnet.id }}"
+        - "{{ eks_subnet_node.subnet.id }}"
+      security_groups:
+        - "{{ created_security_group.group_id }}"
+    register: caller_facts
+```
