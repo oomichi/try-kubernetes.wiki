@@ -10,3 +10,4 @@ AnsibleでIAM作成を行う場合、community.aws.iam_role モジュールで�
 このモジュールで問題となるのが必須パラメータ assume_role_policy_document である。
 AssumeRole とは、AWS STS（Security Token Service）の一機能であり、IAMロールに設定した権限を一時的に使えるようにするためのToken（認証情報）を発行するものである。この一時的な認証情報は「アクセスキー」、「シークレットキー」、「セッショントークン」で構成される。
 
+この AssumeRole 自体、Ansibleモジュール [[amazon.aws.sts_assume_role>https://docs.ansible.com/ansible/latest/collections/amazon/aws/sts_assume_role_module.html]] があるので、それを使って発行してみる。
