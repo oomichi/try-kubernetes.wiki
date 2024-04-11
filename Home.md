@@ -1,7 +1,7 @@
 Welcome to the try-kubernetes wiki!
 
 Kubernetes 周辺技術、動向に関する情報を整理する。
-- [[PythonによるnVidia GPUの利用方法]]
+- [[PrometheusによるKubernetes監視と通知]]
 - [[AnsibleによるAWS EKSデプロイ]]
 - [[nVidia cotnainer toolkit]]
 - [[The Twelve-Factor Appの理解]]
