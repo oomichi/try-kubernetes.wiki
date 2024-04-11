@@ -1,0 +1,1 @@
+[Monitoring Kubernetes with Prometheus and Alertmanager: Setting up alearts with Slack integration](https://awsmorocco.com/monitoring-kubernetes-with-prometheus-and-alertmanager-setting-up-alerts-with-slack-integration-b6e6413b1120) の意訳
