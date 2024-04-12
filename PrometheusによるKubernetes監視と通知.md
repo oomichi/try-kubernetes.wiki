@@ -22,3 +22,15 @@ Alertmanagerは異常通知を管理する。Slack と統合することで、Ku
 
 Prometheus ルールの設定
 -------
+
+Alertmanagerの設定
+-------
+
+Slackとの統合
+-------
+
+セットアップのテスト
+-------
+
+最後に
+
