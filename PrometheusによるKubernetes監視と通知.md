@@ -93,7 +93,12 @@ spec:
           footer: "z4ck404-alertmanager"
 ```
 これは下記のような例だ。
-
+- specセクションにおいて、アラートのためのrouting rulesを定義した。
+- groupBy フィールドによって、通知におけるアラートのグループ化をどのように行うのかを決める。
+- groupWait, groupInterval, repeatInterval において、タイミングに関連した設定を行う。
+- matchers セクションはLabelの値をベースにアラートをフィルタリングする。
+- receiverフィールドにおいて、該当するアラートのために使う receiverを指定する。
+- receivers配下にて、slackというreceiverを定義している。これはSlack固有の設定だ。
 
 Slackとの統合
 -------
