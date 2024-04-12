@@ -102,6 +102,19 @@ spec:
 
 Slackとの統合
 -------
+Slackチャネルでアラートを受信するため、正しいSlack webhoook URLをAlertmanagerを設定する。
+そのwebhook URLを格納する Secretリソースを作成する。
+```
+apiVersion: v1
+kind: Secret
+metadata:
+  name: alertmanager-slack-notification
+type: Opaque
+data:
+  slack_webhook: "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX"
+```
+これは下記のような例だ。
+- dataセクションに、Slack webhook URLをBase64エンコーディングを使ってエンコードし、格納する。
 
 セットアップのテスト
 -------
