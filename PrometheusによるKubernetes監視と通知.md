@@ -22,6 +22,34 @@ Alertmanagerは異常通知を管理する。Slack と統合することで、Ku
 
 Prometheus ルールの設定
 -------
+Prometheusルールは、Prometheusによって収集されたメトリックスを基にアラートを生成する条件を定義する。
+この例では、PrometheusRuleリソースを作成している。
+
+```
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: z4ck404-alerts
+  namespace: monitoring
+spec:
+  groups:
+  - name: blackbox.alerts
+    rules:
+    - alert: backbox probe check failed! 
+      expr: |
+        probe_success != 1
+      for: 2m
+      labels:
+        severity: warning
+        namespace: monitoring
+      annotations:
+        summary:  BlackBox prob check failed. Service might be down
+        description: 'Target {{`{{`}} printf "%v" $labels.target {{`}}`}} probe is down.'
+```
+これは下記のような例だ。
+- spec セクションにおいて、rule groupsを含んでいる。これはルールのリストを含んでいる。
+- blackbox.alerts という名のルールを定義している。probe_successが1かどうかをチェックしている。
+- アラート時間として2分を指定し、そのアラートのためにlabelsとannnotationsを定義している。
 
 Alertmanagerの設定
 -------
@@ -33,4 +61,4 @@ Slackとの統合
 -------
 
 最後に
-
+-------
