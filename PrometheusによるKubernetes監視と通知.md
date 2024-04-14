@@ -44,6 +44,7 @@ prom-test-prometheus-node-exporter-rr4fb              1/1     Running   0       
 prometheus-prom-test-kube-promethe-prometheus-0       1/2     Running   0          15s
 ```
 prometheusリソースのruleSelector を確認する。
+helm でリリース名として指定した値が matchLabels に指定されていることが分かる。
 ```
 kubectl -n prometheus-test get prometheus prom-test-kube-promethe-prometheus -o yaml
 ...
