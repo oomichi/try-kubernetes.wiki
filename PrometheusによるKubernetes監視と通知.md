@@ -8,17 +8,50 @@ Alertmanagerは異常通知を管理する。Slack と統合することで、Ku
 目次
 ---
 1. 前提条件
-2. Prometheus ルールの設定
-3. Alertmanagerの設定
-4. Slackとの統合
-5. セットアップのテスト
-6. 最後に
+2. Prometheus と AlertmanagerのKubernetesクラスタへのインストール
+3. Prometheus ルールの設定
+4. Alertmanagerの設定
+5. Slackとの統合
+6. セットアップのテスト
+7. 最後に
 
 前提条件
 -------
 - Kubernetesクラスタへのアクセス
 - Prometheus と AlertmanagerのKubernetesクラスタへのインストール
 - Kubernetesに関する基本知識
+
+Prometheus と AlertmanagerのKubernetesクラスタへのインストール
+--------
+（oomichi 追記）
+
+```
+$ kubectl create ns prometheus-test
+$ helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+$ helm repo update
+$ helm -n prometheus-test install prom-test prometheus-community/kube-prometheus-stack
+```
+関連Podが正常動作していることを確認する。
+```
+$ kubectl --namespace prometheus-test get pods
+NAME                                                     READY   STATUS    RESTARTS   AGE
+alertmanager-prom-test-kube-promethe-alertmanager-0   2/2     Running   0          12s
+prom-test-grafana-877b495f-tzrgs                      3/3     Running   0          47m
+prom-test-kube-promethe-operator-6d58f75d78-4pdgg     1/1     Running   0          47m
+prom-test-kube-state-metrics-66bf8d7948-ck29p         1/1     Running   0          47m
+prom-test-prometheus-node-exporter-g5fw5              1/1     Running   0          47m
+prom-test-prometheus-node-exporter-rr4fb              1/1     Running   0          47m
+prometheus-prom-test-kube-promethe-prometheus-0       1/2     Running   0          15s
+```
+prometheusリソースのruleSelector を確認する。
+```
+kubectl -n prometheus-test get prometheus prom-test-kube-promethe-prometheus -o yaml
+...
+  ruleSelector:
+    matchLabels:
+      release: prom-test
+...
+```
 
 Prometheus ルールの設定
 -------
