@@ -1,7 +1,7 @@
 Welcome to the try-kubernetes wiki!
 
 Kubernetes 周辺技術、動向に関する情報を整理する。
-- [[cert-manager: Let's Encryptを使ったSSL certificateの取得]]
+- [cert-manager: Let's Encryptを使ったSSL certificateの取得](https://github.com/oomichi/try-kubernetes/wiki/cert%E2%80%90manager:-Let's-Encrypt%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9FSSL-certificate%E3%81%AE%E5%8F%96%E5%BE%97)
 - [[PrometheusによるKubernetes監視と通知]]
 - [[AnsibleによるAWS EKSデプロイ]]
 - [[nVidia cotnainer toolkit]]
