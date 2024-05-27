@@ -4,7 +4,7 @@ Let's Encrypt
 ---
 SSL certificateの取得元として無料で使えるLet's Encryptが利用されることが多い。
 Let's Encryptは無料であるが、そのcertificateの有効期限が3か月と限られているため、3カ月毎に更新が必要となる。
-Let's Encryptでcertificateを取得・更新するためには、そのドメインを管理していることを証明するために、そのDNSドメインに特定のTXTレコードをLet's Encryptから指定された値を設定する必要がある。
+Let's Encryptでcertificateを取得・更新するためには、そのDNSドメインを管理していることを証明するために、そのDNSドメインに特定のTXTレコードをLet's Encryptから指定された値を設定する必要がある。
 
 cert-managerはこの手順を自動化してくれる。また、cert-managerが管理しているcertificateの有効期限を定期的にチェックし、有効期限が迫ると自動更新を行ってくれる。
 よって、DNSドメインを変更するに必要な設定をcert-managerに渡す必要がある。以下はAWS Route53で管理しているDNSドメインを使用した際の設定である。
